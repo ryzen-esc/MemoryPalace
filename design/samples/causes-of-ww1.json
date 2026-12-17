@@ -1,0 +1,55 @@
+{
+  "topic": "the causes of World War One",
+  "title": "Why World War One Began",
+  "ideas": [
+    {
+      "order": 1,
+      "title": "Militarism",
+      "summary": "Europe's great powers raced to build bigger armies and navies, and Britain and Germany competed to build battleships. With so many weapons ready, war felt like a normal way to settle disputes.",
+      "object": { "libraryKey": "cannon", "why": "a cannon by the door: armies built up and ready to fire", "generatePrompt": "old bronze cannon on wooden wheels, stylised", "tint": "#8A6A3B" },
+      "recall": { "answers": ["militarism", "arms race", "military", "armies"] }
+    },
+    {
+      "order": 2,
+      "title": "Alliances",
+      "summary": "Two blocs formed: the Triple Entente of France, Russia and Britain, and the Triple Alliance of Germany, Austria-Hungary and Italy. A fight between two countries could pull in all of them.",
+      "object": { "libraryKey": "rope-knot", "why": "a tangled rope: alliances that dragged everyone in", "generatePrompt": "thick tangled knotted rope, stylised", "tint": "#C9A66B" },
+      "recall": { "answers": ["alliances", "alliance", "triple entente", "triple alliance"] }
+    },
+    {
+      "order": 3,
+      "title": "Imperialism",
+      "summary": "The powers competed for colonies and trade across Africa and Asia. Rivalry over empire built mistrust, especially between Germany and the older empires of Britain and France.",
+      "object": { "libraryKey": "crown", "why": "a crown: empires competing for colonies", "generatePrompt": "ornate golden royal crown with red jewels, stylised", "tint": "#E0B23A" },
+      "recall": { "answers": ["imperialism", "empire", "empires", "colonies"] }
+    },
+    {
+      "order": 4,
+      "title": "Nationalism",
+      "summary": "Fierce national pride made countries eager to prove their strength. In the Balkans, Slavic peoples wanted independence from Austria-Hungary, with Serbia as their champion.",
+      "object": { "libraryKey": "flag", "why": "a flag: pride in the nation above all", "generatePrompt": "flag on a pole waving, plain cloth, stylised", "tint": "#B23A3A" },
+      "recall": { "answers": ["nationalism", "national pride", "nationalist"] }
+    },
+    {
+      "order": 5,
+      "title": "The Balkan powder keg",
+      "summary": "The Balkans were unstable after two wars in 1912 and 1913, and Austria-Hungary and Russia both wanted influence there. Any spark in the region could set off a much wider war.",
+      "object": { "libraryKey": "powder-keg", "why": "a powder keg with a fuse: the Balkans ready to blow", "generatePrompt": "wooden gunpowder barrel with a lit fuse, cartoon", "tint": "#5C3A1E" },
+      "recall": { "answers": ["balkans", "powder keg", "balkan crisis"] }
+    },
+    {
+      "order": 6,
+      "title": "The assassination",
+      "summary": "On 28 June 1914, Archduke Franz Ferdinand of Austria-Hungary was shot in Sarajevo by Gavrilo Princip, a Bosnian Serb nationalist. This was the spark.",
+      "object": { "libraryKey": "pistol", "why": "a revolver: the shot in Sarajevo", "generatePrompt": "antique revolver lying on its side, stylised, non-realistic", "tint": "#3A3A3A" },
+      "recall": { "answers": ["assassination", "franz ferdinand", "archduke", "sarajevo"] }
+    },
+    {
+      "order": 7,
+      "title": "The chain reaction",
+      "summary": "Austria-Hungary declared war on Serbia, Russia mobilised to defend Serbia, Germany declared war on Russia and France, and invading Belgium brought Britain in. Within weeks, Europe was at war.",
+      "object": { "libraryKey": "domino-row", "why": "falling dominoes: one declaration after another", "generatePrompt": "row of falling dominoes", "tint": "#F2F2F2" },
+      "recall": { "answers": ["chain reaction", "dominoes", "domino", "declarations of war", "mobilisation"] }
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "project_name": "MemoryPalace",
+  "mode": "picoxr",
+  "unity_version": "6000.3.31f1",
+  "platform": "android",
+  "devices": [
+    "PICO Space Pro"
+  ],
+  "business_type": "toC",
+  "pico_unity_init_completed": true
+}

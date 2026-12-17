@@ -1,0 +1,172 @@
+# Memory Palace — PICO Space Program entry
+
+AI memory palace for PICO headsets: say a topic, the AI picks its key ideas, each idea becomes
+a vivid object on a plinth along a walking route, you walk the room to learn, then a recall
+test hides the objects and lights each plinth green/red as you name them.
+
+## Hackathon (Build with AI – PICO Space Program, Devpost)
+- Deadline: **Feb 1, 2027, 3:00pm EST**. Submissions opened Nov 18, 2026.
+- Track: **Unity** (judged with C#/Unity; Godot also allowed). New project → eligible for 1st/runner-up.
+- Award categories to enter: **Best Use of Frontier Models** (Claude powers the palace) and
+  **Best Use of Agentic Workflow** (built with Claude Code + pico-cli). Demo video must then
+  explain how the AI agent was used; keep notes of tools/models used.
+- Must run in the **official PICO emulator** (no headset needed); judges install the APK.
+- Submit: GitHub repo (source, build/run instructions, license in About; if private add
+  `picospaceprogram-judge` read-only), installable APK as a release (unchanged until winners
+  announced), testing instructions, **YouTube demo < 3 min** with real emulator footage (no
+  AI-generated footage), Devpost form (inspiration, how built, AI tools/models, track, plans).
+- Judging, 25% each: Innovation & Creativity (use of spatial: passthrough, hands, eye input,
+  scene understanding), Spatial Experience Design, Technical Implementation, Polish & Presentation.
+- Rules: public PICO tools only; English materials; follow PICO content guidelines.
+- Perks portal app.picospaceprogram.com (GitHub sign-in): points → badges. Pilot (140 pts +
+  verified project + social post) = Tripo ~$100 credits (~400 models, only 200 codes — claim early)
+  or Visko $100. Captain 250 / Commander 600 = Claude Pro month or more credits. +5/day for
+  commits to a verified repo, +70 project started, +30 Discord, +30 Devpost registration.
+  Devpost also mentions a Mac Mini; portal doesn't say how — ask on PICO Discord.
+
+## Demo (under 3 minutes, four beats)
+1. **Hook** — empty room, say a topic everyone knows: "the causes of World War One".
+2. **Build** — room fills in; each idea pops onto its plinth (rope knot = alliances, crown = imperialism…).
+3. **Walk** — look at / grab an object, AI explains the idea briefly in your ear.
+4. **Payoff** — recall test: objects vanish, name each station, plinths light up. Shows the
+   memory trick works. This beat matters most.
+
+## Design decisions
+- **AI chooses content, Unity owns layout.** Claude returns ideas, order, object, wording and
+  recall answers as JSON (`design/palace.schema.json`); Unity places station N at a fixed spot on
+  an arc around the player, walked clockwise from the "door" on the left. Fixed route = easier to
+  remember, and no LLM-guessed coordinates.
+- 5–7 ideas per palace (schema allows 3–8).
+- Model: Claude via Messages API with structured output; `claude-sonnet-5-5` for speed,
+  `claude-opus-5-5` if quality matters more than latency. Prompt in `design/prompt.md`.
+- **3D objects**: library of ~48 ready-made models keyed in `design/object-library.json`,
+  generated ahead of time with Tripo (sponsor; or PICO's own SGS generation via pico-cli) plus
+  CC0 packs (Kenney, Quaternius, Poly Pizza); cleaned by scripted Blender (decimate, rescale,
+  convert to GLB). Live text-to-3D only as fallback when nothing fits, cached. Until a model
+  exists, a tinted primitive placeholder is used so a room always builds.
+- Voice: speech-to-text for the topic and recall answers, text-to-speech for explanations (TBD).
+- API keys (Claude, Tripo) are entered by the user into an untracked config file — never committed.
+- Hands-only interaction (no controllers): pinch to grab/select, poke for buttons.
+- Demo content: `design/samples/causes-of-ww1.json` (7 stations, validates against the schema);
+  also the offline fallback.
+
+## Environment (all under ~/SpaceProgram)
+- Mode: **PICO XR Mode** (`picoxr` template), PICO OS 6, PICO Unity SDK 6.x (`com.bytedance.pico.xr`,
+  namespace `ByteDance.PICO.XR`). NOT the legacy PICO Unity Integration SDK / `Unity.XR.PXR`.
+- Unity Editor **6000.3.31f1 LTS** (arm64) + Android module, in `~/SpaceProgram/editors`. 6000.6.12f1 is
+  also installed but NOT usable: XR Interaction Toolkit 3.4 and PICO Spatial Adapter (main = 6.3.0) fail to
+  compile on 6.6 (CS0619 EntityId/GetInstanceID obsolete-as-error). User chose 6000.3 LTS, the version
+  PICO's template targets. The 6.6 attempt is in `~/SpaceProgram/projects/_backup-unity66-attempt`.
+- Unity CLI 1.3.0: `source ~/SpaceProgram/unity-cli/env` then `unity …` (signed in).
+- pico-cli 1.0.0: `~/SpaceProgram/tools/pico-cli/node_modules/.bin/pico-cli` (region `us`).
+  PICO plugin for Claude Code installed (`pico-general-agentic-tools`: knowledge MCP, Unity MCP
+  relay, SGS 3D generation, emulator skills).
+- PICO Emulator 6.3.1 at `~/Library/PICO/sdk/6.3/emulator`; PICO_HOME = `~/Library/PICO/sdk`.
+- Setup notes/state: `~/SpaceProgram/SETUP-UNITY-RESUME.md`; logs in `~/SpaceProgram/logs`.
+- Host: MacBook Pro M4, 24 GB, macOS 27; built-in webcam (for emulator webcam hand tracking).
+
+## Working rules
+- PICO `pico-unity-init` is complete (`.pico-cli/config.json`: picoxr, 6000.3.31f1, PICO Space Pro, toC).
+  Our code lives in `Assets/MemoryPalace/` (Scripts/, Palaces/). Design docs stay in `design/`.
+- Drive the open Editor with Unity Pipeline: run `unity command …` from this folder (e.g.
+  `unity command script recompile` then `script recompile_status`).
+- After init, change packages only through the PICO `pico_xr_package` MCP tool, not by editing
+  `Packages/manifest.json`.
+- Use documented PICO/Unity APIs only; look them up with the PICO knowledge MCP rather than guessing.
+- Drive the Editor via Unity CLI + Pipeline package; computer use only for the emulator UI
+  (e.g. enabling webcam hand tracking) and visual checks.
+- Ask before accepting any license/EULA or passing `--yes`/`--accept-*` flags (one `--yes` on
+  `pico-cli emulator install` silently accepted the PICO Emulator license; user later agreed).
+
+## Status (2026-12-17)
+- Done: toolchain installed, Unity signed in + Personal license, emulator 6.3.1 installed, palace schema + library +
+  prompt + demo topic, core C# (PalaceData, ObjectLibrary, PalaceBuilder, PalaceStation, RecallTest;
+  not yet compiled).
+- Unity Personal license active (user accepted terms 2026-12-17).
+- PICO init done; scripts moved to Assets/MemoryPalace and compile with 0 errors (2026-12-17).
+- Unity MCP Server agreement accepted by user (2026-12-17); bridge running, all 11 pico_xr_* tools enabled
+  (no pico_xr_origin in this version). Background clicks don't reach Unity: drive it with
+  `unity command script eval` instead.
+- pico_xr_* tools visible in a fresh session (2026-12-17). The Editor had an untitled scene open:
+  always check the active scene is `Assets/Scenes/SampleScene.unity` before editing.
+- SampleScene set up (2026-12-17), verified with pico_xr_status (runtime native, hand + grab installed,
+  1 active camera) and saved:
+  - `[PICO_MCP] XR Origin (XR Rig)` replaced the template `XR Origin (VR)` (the MCP layer removes it by design).
+    Controllers hidden, Locomotion off: hands only.
+  - Hands: `[PICO_MCP] Hand Left/Right` + `Hand Interactor L/R`. MCP Extensions 0.1.2 mounts the PICO
+    `PXR_Hand` models (not the XR Hands visualizer) and has no `model_source=pico_mesh` / `configure_weights`
+    actions, so the skill's hand-mesh/skin-weight recommendations can't be run with this version.
+    User chose (2026-12-17): keep the PICO hands; leave Quality Skin Weights unchanged.
+  - Grab: interaction broker + `[PICO_MCP] Grab Marker`. PalaceBuilder (`grabbableObjects`, default on) gives each
+    spawned station object what `make_grabbable` gives scene objects: collider, kinematic no-gravity Rigidbody,
+    XRGrabInteractable (throwOnDetach off) + `ReturnToPlinth` (glides back after release, snaps home when
+    hidden). Play-mode check: 7/7 stations have them; RecallTest hide/show OK. Not yet tried with real hands.
+  - Imported samples: XRI Starter Assets + Hands Interaction Demo, XR Hands HandVisualizer, TMP Essentials
+    (labels need a font).
+  - `Memory Palace` GameObject: PalaceBuilder (fallback `causes-of-ww1.json`) + RecallTest. Compiles with 0 errors;
+    a Play-mode check in the Editor built all 7 WWI stations.
+- APK (2026-12-17): build in the open Editor with `unity command build run --output-path … --confirm true`
+  (`unity build` spawns a batch Editor that can't share the project). First build failed at Gradle (couldn't
+  resolve AGP 9.1.1; likely a network blip); the rebuild succeeded: `Builds/MemoryPalace-20261217-161518.apk`,
+  58 MB. A failed build leaves an off-screen "OK" alert that blocks every `unity command`: dismiss it (window
+  at x≈4550). Package id is still the template's `com.pico.xr.template`: rename before submission.
+  Play mode under `script eval isPlaying=true` freezes at frame 2 when the Editor is in the background; use
+  `unity command editor.playmode start`.
+- Emulator: AVD `PICO_Emulator_6_3` (emulator-5554). APK installed and launched; first launch shows PICO's
+  "Access Hand Tracking Data?" prompt; user approved Allow (2026-12-17), permission granted. Screenshot
+  (`Builds/emulator-palace-162142.png`): title + station labels rendered, but plinths and objects were
+  invisible. Material fields were empty, so runtime primitives used URP's package `Lit.mat`. The Lit shader
+  and that material were in the APK, so the exact cause is unproven (most likely URP stripped the variants
+  needed when no scene material uses Lit).
+  Fix (2026-12-17): `Assets/MemoryPalace/Materials/Plinth.mat` (URP Lit, `_EMISSION` on with black emission so
+  the recall green/red glow variant ships) and `Placeholder.mat` (URP Lit, white; per-station tint via the
+  existing per-instance copy), assigned on `Memory Palace`. Rebuilt `Builds/MemoryPalace-20261217-162504.apk`:
+  all 7 plinths + tinted objects render (`Builds/emulator-palace-all-stations.png`, left/front/right views).
+  `PalaceBuilder.logRenderCheck` (on) logs one "[MemoryPalace] render check" line ~4 s after building; turn it
+  off before submission.
+- Always save the scene BEFORE `build run`: a dirty scene raises a modal "Scene(s) Have Been Modified" dialog
+  that blocks the Editor.
+- Hand/grab test in emulator (2026-12-17): webcam hands are OFF in our AVD (`~/.pico/avd/PICO_Emulator_6_3.avd`:
+  `hw.handtracking.enable = false`, `hw.camera.front = emulated`; PICO's template AVD uses `webcam0`). Turning
+  them on needs those AVD changes + emulator restart + macOS camera permission (user's) + the Experimental
+  "Hand Tracking" switch in emulator settings. Camera-free alternative: `pico-cli emulator input drag
+  @path.json --source eye_hand` (synthetic pinching hand; hold-after max 2000 ms; leaves mode = eye_hand).
+  Result: Host completed the drag, but the red cube did NOT move (`Builds/grab-test-pair.png`).
+  ROOT CAUSE (2026-12-17): wrong test, not a broken rig. `eye_hand` mode emulates PICO's eye-hand
+  interaction (gaze targets, pinch confirms), which per PICO docs needs Eye Tracking on PXR_Manager + the
+  PICO Interaction Demo/Pack (`ENABLE_PICO_INTERACTION_PACK`) + XRI Hand Interaction. We have no
+  eye tracking / Interaction Pack, so gaze targeting does nothing; our XRI hand interactors aim with the
+  hand. The "giant hand" was the eye_hand synthetic resting hand near the eyes, left frozen by PXR_Hand
+  (it never hides on tracking loss) because the drag ended without a no-hand frame.
+  Rig checked and fine: Select binds `<PicoHandInteraction>{RightHand}/pinchTouched|graspFirm`, Aim/Pinch
+  poses bind PicoHandInteraction pointer/pinchPose, NearFar layer 1, attach follows Aim Pose.
+  WORKING TEST: emulator Test Server synthetic hand placed ON the object
+  (`python3 -I ~/Library/PICO/sdk/6.3/emulator/skills/emulator-test-server-client/client.py call @seq.json`,
+  `op: inject_hand_sequence`, right hand, x/y = object's normalized screen pos, depthMeters ≈ 1.62 for a
+  station 1.6 m away (range 0.05–2.0), open → pinch → move → release). Red cube lifted, carried, and
+  glided back to its plinth (`Builds/grab2-test.png`). No scene/code change was needed.
+- Eye-hand (gaze+pinch) attempt, 2026-12-17 (user approved the define + eye tracking; user pressed-Allow
+  approval given in this session for the Eye Tracking consent prompt):
+  - Changes: imported `PICO Interaction Demo` sample (pico_xr_package); Android define
+    `ENABLE_PICO_INTERACTION_PACK` (via `PXR_Utils.SetDefineSymbols`; the sample's own delayCall setup didn't
+    run with the Editor in background); `PXR_ProjectSetting.eyeTracking = 1` + `PXR_Manager.eyeTracking`;
+    scene, per hand, copied from the sample rig: Aim Pose -> "PICO Interaction Utilities" aim actions,
+    Select Input -> `PXR_ReleaseThresholdButtonReader` (0.75/0.65), SphereInteractionCaster + attach ->
+    Pinch Grab Pose; added `PICO.Interaction` (PXR_InteractorManager, AimInteractor + gaze cursor, Left/Right
+    PXR_PinchInteractor -> our Near-Far interactors). New `HideHandWhenUntracked.cs` on both PXR hands.
+    APK `Builds/MemoryPalace-20261217-165637.apk`.
+  - Results in emulator: gaze grab FAILED (`Builds/gaze2-test.png`): app gets no valid eye pose
+    (`[EyeGazeInteraction] GetEyeGazeLocation failed to locate space or invalid pose` every frame, even with
+    Test Server synthetic gaze); the red gaze cursor sits at view centre. Hand-on-object grab REGRESSED
+    (`Builds/hand2-test.png`, `hand2-later-170656.png`): cube lifts and moves, but stays floating after
+    release (never deselected / never returns). Before this change the same test passed.
+  - The "giant hand" is the emulator's own eye_hand-mode idle hand (appears as soon as mode = eye_hand,
+    reported as tracked), not a frozen stale pose; HideHandWhenUntracked correctly leaves it visible.
+  - Emulator gotchas: relaunching the app resets input mode to controller (re-run
+    `pico-cli emulator input mode eye_hand`); the Interaction Pack starts eye tracking only once.
+- Next: decide revert vs debug of the eye-hand change (see above); webcam hands; real package id; git +
+  GitHub repo; perks portal.
+
+<!-- pico-cli:plugin-context:pico-unity-agentic-tools:start -->
+@./PICO-UNITY-AGENTIC-TOOLS.AGENTS.md
+<!-- pico-cli:plugin-context:pico-unity-agentic-tools:end -->

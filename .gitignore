@@ -1,0 +1,27 @@
+Library/
+Temp/
+Logs/
+*.csproj
+*.slnx
+.vscode/
+# Unity
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Uu]serSettings/
+[Mm]emoryCaptures/
+[Rr]ecordings/
+*.sln
+*.apk
+*.aab
+*.unitypackage
+sysinfo.txt
+crashlytics-build.properties
+
+# macOS
+.DS_Store
+
+# Machine-specific agent/tool config (regenerate with `pico-cli project configure`)
+.claude/
+.agents/
+.pico-env.json
