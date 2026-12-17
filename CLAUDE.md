@@ -183,7 +183,7 @@ test hides the objects and lights each plinth green/red as you name them.
   `--options '["CleanBuildCache","DetailedBuildReport"]'` after removing a PICO capability.
 - Hand-on-object grab test passed twice in a row on `Builds/MemoryPalace-20261217-172814.apk`: lift, carry,
   glide back (`Builds/fix-test.png`, `Builds/fix2-test.png`).
-- LIVE CLAUDE ROOMS (2026-12-17, uncommitted):
+- LIVE CLAUDE ROOMS (2026-12-17, committed 81277c8):
   - `Topic Panel` (scene root, NOT under `Memory Palace`, whose children `PalaceBuilder.Clear()` destroys) at
     (0.24, 1.33, 0.60), in the gap between stations 4 and 5, inside the emulator's default forward view and
     within reach (a lower "lectern" spot was out of view, and the Test Server synthetic hand can only be
@@ -213,6 +213,23 @@ test hides the objects and lights each plinth green/red as you name them.
   GitHub noreply email (user chose this; never commit with the school email). Still needs a license
   (hackathon wants it in the repo About) and build/run instructions before submission. Add the repo on
   the perks portal.
+- RECALL TEST, demo beat 4 (2026-12-17, uncommitted, on top of 81277c8). Works in Editor Play mode and in
+  the emulator (all presses by synthetic-hand pinch): "Test me" on `Recall Panel` (-0.24, 1.38, 0.60, left
+  gap, mirrors `Topic Panel` now at (0.24, 1.38, 0.60)) hides every object, labels show only numbers; walks
+  stations 1..N, the current plinth glows; 3 pinchable choices (right title + 2 other titles from the same
+  palace, shuffled); green/red plinth + object pops back + "Right!" / "It was: X" for 1.6 s; end screen
+  "S / M remembered" + "Try again" / "Show room again". New topic cancels a running test.
+  - Code: `RecallTest.cs` rewritten (`Begin`, `ChoicesFor`, `SubmitChoice`, `Advance`, `Finished`,
+    `ResetRoom`, `Cancel`; `Submit(spoken)` kept for voice), `PalaceStation.SetHidden/SetHighlight`,
+    shared `PanelKit.cs` + `PanelButton.cs` (XRSimpleInteractable; pinch near/ray or poke), `RecallPanel.cs`.
+  - Evidence: APK `Builds/MemoryPalace-20261217-181401.apk`, sheet `Builds/recall-test-emulator.png`
+    (6 / 7 run with one wrong answer).
+  - Unverified: current-station glow is too subtle to see in screenshots; a button can keep its hover colour;
+    panels partly hide stations 3 and 5; live (Claude) palaces untested (no key).
+- Judge access to live rooms: STILL OPEN (user deferred). A key-entry screen was started by mistake and
+  shelved as a patch in the parent session's side notes (`key-entry-deferred/`); not in the project.
+- `ProjectSettings.asset` shows modified after every build (XR Plug-in Management churn on preloaded assets);
+  not a real change.
 - Next: first live room with a real key (user sets it up per docs/API_KEY.md); judge access decision;
   voice topic input; webcam hands; real package id; turn off `logRenderCheck`; license + README; perks portal; optionally
   retry eye-hand once it's clear whether the emulator gives apps eye data (ask on PICO Discord).
