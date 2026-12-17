@@ -1,0 +1,55 @@
+{
+  "topic": "photosynthesis",
+  "title": "How Plants Make Food from Light",
+  "ideas": [
+    {
+      "order": 1,
+      "title": "Sunlight is the energy",
+      "summary": "Photosynthesis is how plants use the energy in sunlight to make their own food. Without light, the process stops.",
+      "object": { "libraryKey": "sun", "why": "the sun by the door: light powers everything that follows", "generatePrompt": "glowing stylised sun with rays", "tint": "#F2B33D" },
+      "recall": { "answers": ["sunlight", "light energy", "sun", "light"] }
+    },
+    {
+      "order": 2,
+      "title": "Chlorophyll in chloroplasts",
+      "summary": "Inside leaf cells, tiny chloroplasts hold a green pigment called chlorophyll that captures light. That is why leaves look green.",
+      "object": { "libraryKey": "factory", "why": "a green factory: chloroplasts are the leaf's food factories", "generatePrompt": "small factory building with chimney, stylised", "tint": "#3E8E41" },
+      "recall": { "answers": ["chlorophyll", "chloroplasts", "chloroplast", "green pigment"] }
+    },
+    {
+      "order": 3,
+      "title": "Water from the roots",
+      "summary": "Roots take up water from the soil, and it travels up the stem to the leaves. Light energy splits this water apart inside the chloroplasts.",
+      "object": { "libraryKey": "ladder", "why": "a ladder: water climbing from the roots up to the leaves", "generatePrompt": "wooden ladder, stylised", "tint": "#9C7A4D" },
+      "recall": { "answers": ["water", "roots", "water from roots", "xylem"] }
+    },
+    {
+      "order": 4,
+      "title": "Carbon dioxide in",
+      "summary": "Carbon dioxide from the air enters the leaf through tiny pores called stomata. The plant uses its carbon to build sugar.",
+      "object": { "libraryKey": "lock", "why": "a padlock that opens: stomata let carbon dioxide in", "generatePrompt": "open padlock, stylised", "tint": "#7D8C99" },
+      "recall": { "answers": ["carbon dioxide", "co2", "stomata", "air"] }
+    },
+    {
+      "order": 5,
+      "title": "Glucose is made",
+      "summary": "Using light energy, the plant turns water and carbon dioxide into glucose, a sugar. Glucose stores energy that the plant uses to live and grow.",
+      "object": { "libraryKey": "coin-stack", "why": "a stack of coins: sugar is the plant's stored energy savings", "generatePrompt": "stack of gold coins, stylised", "tint": "#D8B13A" },
+      "recall": { "answers": ["glucose", "sugar", "food", "stored energy"] }
+    },
+    {
+      "order": 6,
+      "title": "Oxygen released",
+      "summary": "Oxygen is given off as a by-product and escapes through the stomata. Almost all the oxygen we breathe comes from photosynthesis.",
+      "object": { "libraryKey": "flask", "why": "a bubbling flask: pondweed giving off oxygen bubbles", "generatePrompt": "glass flask with rising bubbles, stylised", "tint": "#9EC9E2" },
+      "recall": { "answers": ["oxygen", "o2", "oxygen released", "by-product"] }
+    },
+    {
+      "order": 7,
+      "title": "Feeding life on Earth",
+      "summary": "Animals eat plants, or eat animals that ate plants, so the energy captured by photosynthesis feeds nearly every food chain. It also removes carbon dioxide from the air.",
+      "object": { "libraryKey": "globe", "why": "a green globe: photosynthesis feeds the whole planet", "generatePrompt": "desk globe with green continents, stylised", "tint": "#3E8E41" },
+      "recall": { "answers": ["food chains", "food chain", "energy for life", "feeds life"] }
+    }
+  ]
+}

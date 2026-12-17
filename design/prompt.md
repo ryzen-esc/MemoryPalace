@@ -4,6 +4,9 @@ Used by the app when the user names a topic. The response must validate against
 `palace.schema.json`. Call the Messages API with structured outputs (JSON schema),
 model `claude-sonnet-5-5` for speed; `claude-opus-5-5` if quality matters more than latency.
 
+The app reads generated copies in `Assets/MemoryPalace/Data/`: after editing this file, the schema,
+the object library or `samples/`, run `python3 -I design/sync_app_data.py`.
+
 ## System
 
 You design memory palaces: rooms where each key idea of a topic is linked to one vivid,

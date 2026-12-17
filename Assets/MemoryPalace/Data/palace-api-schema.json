@@ -1,0 +1,95 @@
+{
+  "title": "Memory palace layout",
+  "description": "What the AI returns for a topic. The AI picks ideas, objects and wording; Unity owns positions. Each idea is placed at the locus (station) matching its order, walking clockwise from the door, so the route is always the same and easy to remember.",
+  "type": "object",
+  "required": [
+    "topic",
+    "title",
+    "ideas"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "topic": {
+      "type": "string",
+      "description": "The topic as the user said it."
+    },
+    "title": {
+      "type": "string",
+      "description": "Short room title shown over the door."
+    },
+    "ideas": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "order",
+          "title",
+          "summary",
+          "object",
+          "recall"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "order": {
+            "type": "integer",
+            "description": "Station number along the walking route, starting at 1 by the door."
+          },
+          "title": {
+            "type": "string",
+            "description": "The idea in a few words."
+          },
+          "summary": {
+            "type": "string",
+            "description": "Spoken explanation, two sentences at most."
+          },
+          "object": {
+            "type": "object",
+            "required": [
+              "libraryKey",
+              "why",
+              "generatePrompt"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "libraryKey": {
+                "type": "string",
+                "description": "Key of a ready-made model from the object library, or \"none\" if nothing fits."
+              },
+              "why": {
+                "type": "string",
+                "description": "The memorable link between object and idea, e.g. 'a tangled rope: alliances that dragged everyone in'."
+              },
+              "generatePrompt": {
+                "type": "string",
+                "description": "Text-to-3D prompt to use if libraryKey is \"none\" or the model is missing."
+              },
+              "tint": {
+                "type": "string",
+                "description": "Optional accent colour."
+              },
+              "scale": {
+                "type": "number"
+              }
+            }
+          },
+          "recall": {
+            "type": "object",
+            "required": [
+              "answers"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "answers": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Phrases that count as a correct answer in the recall test (lower case)."
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

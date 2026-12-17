@@ -146,7 +146,7 @@ test hides the objects and lights each plinth green/red as you name them.
   station 1.6 m away (range 0.05–2.0), open → pinch → move → release). Red cube lifted, carried, and
   glided back to its plinth (`Builds/grab2-test.png`). That pass was luck: see the release race below.
 - Eye-hand (gaze+pinch) attempt, 2026-12-17 — REVERTED the same day (user chose revert). Kept in git
-  as commit b6147c9 / branch `eye-hand-attempt`. (User approved the define + eye tracking; user gave
+  as commit 862c565 (was b6147c9 before the author rewrite) / local branch `eye-hand-attempt`. (User approved the define + eye tracking; user gave
   the Allow approval for the Eye Tracking consent prompt directly in this session.)
   - Changes: imported `PICO Interaction Demo` sample (pico_xr_package); Android define
     `ENABLE_PICO_INTERACTION_PACK` (via `PXR_Utils.SetDefineSymbols`; the sample's own delayCall setup didn't
@@ -181,12 +181,40 @@ test hides the objects and lights each plinth green/red as you name them.
 - An incremental build kept the old `EYE_TRACKING` permission: PXR_BuildProcessor's native branch adds it
   but never removes it, and the Gradle project in `Library/Bee` persists. Build with
   `--options '["CleanBuildCache","DetailedBuildReport"]'` after removing a PICO capability.
-- Current APK: `Builds/MemoryPalace-20261217-172814.apk` (clean build; requests HAND_TRACKING only).
-  Hand-on-object grab test passed twice in a row: lift, carry, glide back (`Builds/fix-test.png`,
-  `Builds/fix2-test.png`).
-- Git: local repo, branch `main` (+ `eye-hand-attempt`). No remote yet; the parent session will set up the
-  public GitHub repo and rewrite b6147c9's author email before pushing.
-- Next: webcam hands; real package id; turn off `logRenderCheck`; GitHub repo; perks portal; optionally
+- Hand-on-object grab test passed twice in a row on `Builds/MemoryPalace-20261217-172814.apk`: lift, carry,
+  glide back (`Builds/fix-test.png`, `Builds/fix2-test.png`).
+- LIVE CLAUDE ROOMS (2026-12-17, uncommitted):
+  - `Topic Panel` (scene root, NOT under `Memory Palace`, whose children `PalaceBuilder.Clear()` destroys) at
+    (0.24, 1.33, 0.60), in the gap between stations 4 and 5, inside the emulator's default forward view and
+    within reach (a lower "lectern" spot was out of view, and the Test Server synthetic hand can only be
+    placed inside the default view; it ignores `pico-cli capture camera` turns). Components:
+    `ClaudePalaceClient` (raw HTTP via UnityWebRequest: POST /v1/messages, `anthropic-version: 2026-10-21`,
+    model `claude-sonnet-5-5`, effort `low`, `output_config.format` json_schema, `fallbacks: "default"` +
+    `anthropic-beta: server-side-fallback-2026-07-01`, 60 s timeout; checks the schema limits structured
+    outputs can't enforce), `PalaceDirector` (topic -> Claude or offline palace; status text), `TopicPanel`
+    (5 runtime 3D buttons with BoxCollider + XRSimpleInteractable: pinch near/ray or poke).
+  - Key: `<persistentDataPath>/claude_key.txt` on device (push with pico-cli files push, see
+    `docs/API_KEY.md`); Editor: `.secrets/claude_key.txt` or ANTHROPIC_API_KEY. Gitignored; never in the APK.
+  - Offline palaces for all 5 preset topics in `design/samples/` (WWI + water cycle, vaccines, French
+    Revolution, photosynthesis; written by Claude in-session, schema-valid). `python3 -I
+    design/sync_app_data.py` validates them and regenerates `Assets/MemoryPalace/Data/` (system/user prompt,
+    library keys, API schema without min/max/pattern) + copies palaces to `Assets/MemoryPalace/Palaces/`.
+  - Verified: 0 compile errors; Editor Play mode: button -> offline room with no key; a dummy key reached
+    the API and got 401 -> offline room + reason on the panel. Emulator (`Builds/MemoryPalace-20261217-175007.apk`,
+    INTERNET + HAND_TRACKING): panel visible, synthetic-hand pinch on "The water cycle" built that offline room
+    (`Builds/topic-panel-test.png`). NOT verified: a real live generation (no key set up; the API's acceptance
+    of the json_schema body is untested because the 401 comes first).
+  - Known: the panel hides part of station 5; a hovered button can stay highlighted after the hand vanishes.
+  - Open decision (user): how judges get live rooms (their APK has no key): key-entry screen vs a small proxy.
+  - Gotcha: the scene can be marked modified again right after a save; check `isDirty` immediately before
+    `build run` or the "Scene(s) Have Been Modified" dialog blocks the build (window ~260x356, press Save).
+- Git: PUBLIC repo https://github.com/ryzen-esc/MemoryPalace (created 2026-12-17, user chose public). `main`
+  pushed (e5e7364); `eye-hand-attempt` stays local only. Repo-local git identity is `ryzen-esc` +
+  GitHub noreply email (user chose this; never commit with the school email). Still needs a license
+  (hackathon wants it in the repo About) and build/run instructions before submission. Add the repo on
+  the perks portal.
+- Next: first live room with a real key (user sets it up per docs/API_KEY.md); judge access decision;
+  voice topic input; webcam hands; real package id; turn off `logRenderCheck`; license + README; perks portal; optionally
   retry eye-hand once it's clear whether the emulator gives apps eye data (ask on PICO Discord).
 
 <!-- pico-cli:plugin-context:pico-unity-agentic-tools:start -->

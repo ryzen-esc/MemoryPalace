@@ -25,3 +25,8 @@ crashlytics-build.properties
 .claude/
 .agents/
 .pico-env.json
+
+# Claude API key: never commit (see docs/API_KEY.md)
+.secrets/
+claude_key.txt
+**/claude_key.txt

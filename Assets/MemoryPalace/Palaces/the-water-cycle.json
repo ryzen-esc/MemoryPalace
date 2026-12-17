@@ -1,0 +1,55 @@
+{
+  "topic": "the water cycle",
+  "title": "The Journey of a Water Drop",
+  "ideas": [
+    {
+      "order": 1,
+      "title": "Evaporation",
+      "summary": "The sun warms oceans, lakes and rivers, and some of the water turns into invisible water vapour that rises into the air. Most of the water in the sky starts this way.",
+      "object": { "libraryKey": "sun", "why": "a blazing sun by the door: heat lifts water into the air", "generatePrompt": "glowing stylised sun with rays", "tint": "#F2B33D" },
+      "recall": { "answers": ["evaporation", "evaporate", "the sun heats water", "water vapour"] }
+    },
+    {
+      "order": 2,
+      "title": "Transpiration",
+      "summary": "Plants pull water up from the soil and release it as vapour through tiny pores in their leaves. A large tree can give off hundreds of litres of water on a hot day.",
+      "object": { "libraryKey": "tree", "why": "a leafy tree breathing out water from its leaves", "generatePrompt": "leafy green tree, stylised", "tint": "#4E9A4B" },
+      "recall": { "answers": ["transpiration", "plants release water", "leaves", "trees"] }
+    },
+    {
+      "order": 3,
+      "title": "Condensation",
+      "summary": "As water vapour rises it cools, and it turns back into tiny droplets around specks of dust. Billions of these droplets together form clouds.",
+      "object": { "libraryKey": "flask", "why": "a cold glass flask fogged with droplets: vapour cooling into clouds", "generatePrompt": "glass laboratory flask covered in water droplets, stylised", "tint": "#9EC9E2" },
+      "recall": { "answers": ["condensation", "condense", "clouds", "cloud formation"] }
+    },
+    {
+      "order": 4,
+      "title": "Precipitation",
+      "summary": "When cloud droplets join and grow too heavy to float, they fall as rain, snow, sleet or hail. This returns fresh water to the land and the sea.",
+      "object": { "libraryKey": "none", "why": "an open umbrella: rain and snow falling from the clouds", "generatePrompt": "open umbrella, stylised, no people", "tint": "#3D6FB6" },
+      "recall": { "answers": ["precipitation", "rain", "snow", "rainfall"] }
+    },
+    {
+      "order": 5,
+      "title": "Runoff",
+      "summary": "Rain that does not soak into the ground flows downhill over the surface into streams and rivers. Rivers carry this water back toward lakes and the sea.",
+      "object": { "libraryKey": "bridge", "why": "a bridge over a rushing river: water running off the land", "generatePrompt": "small stone arch bridge, stylised", "tint": "#8C8C8C" },
+      "recall": { "answers": ["runoff", "run off", "rivers", "surface runoff"] }
+    },
+    {
+      "order": 6,
+      "title": "Infiltration and groundwater",
+      "summary": "Some water soaks down through soil and rock and is stored underground as groundwater. Wells and springs draw on this hidden store.",
+      "object": { "libraryKey": "none", "why": "a water well: reaching the water stored underground", "generatePrompt": "old stone water well with bucket, stylised", "tint": "#7A6A55" },
+      "recall": { "answers": ["infiltration", "groundwater", "ground water", "soaks into the ground"] }
+    },
+    {
+      "order": 7,
+      "title": "Collection in the oceans",
+      "summary": "Rivers and groundwater flow back to the oceans, which hold about 97 percent of Earth's water. From there the sun lifts it again, and the cycle repeats.",
+      "object": { "libraryKey": "globe", "why": "a blue globe: oceans collect the water and the cycle starts again", "generatePrompt": "desk globe with blue oceans, stylised", "tint": "#2F6DA8" },
+      "recall": { "answers": ["collection", "oceans", "ocean", "storage"] }
+    }
+  ]
+}

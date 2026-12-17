@@ -1,0 +1,1 @@
+Build a memory palace for: {{TOPIC}}

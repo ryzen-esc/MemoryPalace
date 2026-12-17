@@ -1,0 +1,55 @@
+{
+  "topic": "the French Revolution",
+  "title": "The French Revolution, Step by Step",
+  "ideas": [
+    {
+      "order": 1,
+      "title": "Three unequal estates",
+      "summary": "French society was split into clergy, nobles and everyone else, the Third Estate. The Third Estate was most of the people but paid most of the taxes and had little power.",
+      "object": { "libraryKey": "scales", "why": "tipped scales: a society weighted against ordinary people", "generatePrompt": "brass balance scales tipped to one side, stylised", "tint": "#B8943E" },
+      "recall": { "answers": ["three estates", "estates", "inequality", "third estate"] }
+    },
+    {
+      "order": 2,
+      "title": "Debt and expensive bread",
+      "summary": "Wars, including help for the American Revolution, left the crown deeply in debt. Poor harvests then sent bread prices soaring, and many families went hungry.",
+      "object": { "libraryKey": "money-bag", "why": "an empty money bag: a bankrupt crown and costly bread", "generatePrompt": "cloth money bag, stylised", "tint": "#8A6B3F" },
+      "recall": { "answers": ["debt", "bread prices", "bankruptcy", "hunger", "financial crisis"] }
+    },
+    {
+      "order": 3,
+      "title": "Enlightenment ideas",
+      "summary": "Writers such as Rousseau and Voltaire argued for liberty, equality and government by the people's consent. These ideas made the old order look unjust.",
+      "object": { "libraryKey": "lightbulb", "why": "a lightbulb: new ideas lighting up old injustice", "generatePrompt": "glowing lightbulb, stylised", "tint": "#F5D547" },
+      "recall": { "answers": ["enlightenment", "new ideas", "liberty and equality", "philosophers"] }
+    },
+    {
+      "order": 4,
+      "title": "The Tennis Court Oath",
+      "summary": "In June 1789 the Third Estate declared itself the National Assembly. Locked out of their hall, they swore on a tennis court not to part until France had a constitution.",
+      "object": { "libraryKey": "scroll", "why": "an oath on a scroll: promising a constitution", "generatePrompt": "rolled parchment scroll, stylised, no text", "tint": "#E3D3A8" },
+      "recall": { "answers": ["tennis court oath", "national assembly", "oath", "constitution"] }
+    },
+    {
+      "order": 5,
+      "title": "Storming of the Bastille",
+      "summary": "On 14 July 1789 a Paris crowd seized the Bastille, a royal fortress and prison and a symbol of the king's power. The date is still France's national day.",
+      "object": { "libraryKey": "key", "why": "the Bastille's key: the old prison forced open", "generatePrompt": "large iron prison key, stylised", "tint": "#5A5A5A" },
+      "recall": { "answers": ["bastille", "storming of the bastille", "14 july", "bastille day"] }
+    },
+    {
+      "order": 6,
+      "title": "Rights of Man",
+      "summary": "In August 1789 the Assembly passed the Declaration of the Rights of Man and of the Citizen. It said people are born free and equal in rights.",
+      "object": { "libraryKey": "quill", "why": "a quill: writing down the rights of every citizen", "generatePrompt": "feather quill pen, stylised", "tint": "#F2F2F2" },
+      "recall": { "answers": ["rights of man", "declaration of the rights of man", "declaration", "rights"] }
+    },
+    {
+      "order": 7,
+      "title": "Monarchy falls, Terror follows",
+      "summary": "France became a republic in 1792 and King Louis XVI was executed in 1793. Radicals then ruled through the Reign of Terror, until Napoleon later seized power.",
+      "object": { "libraryKey": "crown", "why": "a toppled crown: the end of the king and a time of fear", "generatePrompt": "golden crown lying on its side, stylised", "tint": "#C9A227" },
+      "recall": { "answers": ["republic", "reign of terror", "the terror", "end of the monarchy", "execution of the king"] }
+    }
+  ]
+}

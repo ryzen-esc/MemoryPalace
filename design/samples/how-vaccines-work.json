@@ -1,0 +1,55 @@
+{
+  "topic": "how vaccines work",
+  "title": "How a Vaccine Trains Your Body",
+  "ideas": [
+    {
+      "order": 1,
+      "title": "The germ threat",
+      "summary": "Viruses and bacteria can invade the body and make us ill before our defences catch up. The first time the body meets a new germ, its response is slow.",
+      "object": { "libraryKey": "microscope", "why": "a microscope by the door: tiny germs we cannot see", "generatePrompt": "laboratory microscope, stylised", "tint": "#6B7C8F" },
+      "recall": { "answers": ["germs", "pathogens", "viruses", "bacteria", "infection"] }
+    },
+    {
+      "order": 2,
+      "title": "A harmless preview",
+      "summary": "A vaccine shows the body a harmless version or piece of a germ, called an antigen, such as a weakened virus or a protein. It cannot cause the disease itself.",
+      "object": { "libraryKey": "newspaper", "why": "a wanted poster in the paper: a picture of the germ, not the germ itself", "generatePrompt": "folded newspaper with a wanted poster, stylised, no text", "tint": "#D9D2C3" },
+      "recall": { "answers": ["antigen", "harmless piece", "weakened virus", "preview"] }
+    },
+    {
+      "order": 3,
+      "title": "The immune alarm",
+      "summary": "Immune cells spot the antigen as foreign and raise the alarm. Helper cells then call in the cells that fight infection.",
+      "object": { "libraryKey": "megaphone", "why": "a megaphone: immune cells sounding the alarm", "generatePrompt": "red megaphone, stylised", "tint": "#D9483B" },
+      "recall": { "answers": ["immune response", "alarm", "immune system", "white blood cells"] }
+    },
+    {
+      "order": 4,
+      "title": "Antibodies",
+      "summary": "B cells make antibodies, proteins shaped to fit that one antigen like a key fits a lock. Antibodies stick to the germ and mark it for destruction.",
+      "object": { "libraryKey": "key", "why": "a key cut to fit one lock: antibodies match one germ", "generatePrompt": "large old brass key, stylised", "tint": "#C9A227" },
+      "recall": { "answers": ["antibodies", "antibody", "b cells", "lock and key"] }
+    },
+    {
+      "order": 5,
+      "title": "Memory cells",
+      "summary": "After the response, some long-lived memory cells stay in the body. They remember exactly what that germ looks like, sometimes for many years.",
+      "object": { "libraryKey": "brain", "why": "a brain: the immune system remembers the germ", "generatePrompt": "stylised pink brain", "tint": "#E39AA8" },
+      "recall": { "answers": ["memory cells", "memory", "immune memory", "remembers"] }
+    },
+    {
+      "order": 6,
+      "title": "A fast second response",
+      "summary": "If the real germ arrives later, memory cells respond within days instead of weeks. The infection is usually stopped before it can make you seriously ill.",
+      "object": { "libraryKey": "clock", "why": "a ticking clock: the second response is much faster", "generatePrompt": "round wall clock, stylised", "tint": "#4F5D75" },
+      "recall": { "answers": ["faster response", "quick response", "protection", "immunity"] }
+    },
+    {
+      "order": 7,
+      "title": "Herd immunity",
+      "summary": "When most people in a community are immune, a germ struggles to spread from person to person. This also protects people who cannot be vaccinated.",
+      "object": { "libraryKey": "wall", "why": "a brick wall: many immune people block the germ's path", "generatePrompt": "short red brick wall, stylised", "tint": "#A6533A" },
+      "recall": { "answers": ["herd immunity", "community immunity", "protects others", "herd"] }
+    }
+  ]
+}

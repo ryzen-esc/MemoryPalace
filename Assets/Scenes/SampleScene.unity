@@ -119,6 +119,105 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &294295577
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 294295581}
+  - component: {fileID: 294295580}
+  - component: {fileID: 294295579}
+  - component: {fileID: 294295578}
+  m_Layer: 0
+  m_Name: Topic Panel
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &294295578
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 294295577}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ab24d2902dd30493181d2e90aea9eff9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MemoryPalace.TopicPanel
+  director: {fileID: 294295579}
+  material: {fileID: 2100000, guid: 78b0af3126a00495cb975fe94f68b2b0, type: 2}
+  font: {fileID: 0}
+  buttonSize: {x: 0.3, y: 0.055}
+  buttonGap: 0.012
+  buttonDepth: 0.025
+--- !u!114 &294295579
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 294295577}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e4e39427e466a40cd812d5e0bc3fa076, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MemoryPalace.PalaceDirector
+  builder: {fileID: 421423957}
+  client: {fileID: 294295580}
+  defaultOfflinePalace: {fileID: 4900000, guid: 207887e685f2741ecb5bbd5828e8a44a, type: 3}
+  topics:
+  - label: Causes of World War One
+    offlinePalace: {fileID: 4900000, guid: 207887e685f2741ecb5bbd5828e8a44a, type: 3}
+  - label: The water cycle
+    offlinePalace: {fileID: 4900000, guid: e5ed39db2513040dcb686eae20d9f780, type: 3}
+  - label: How vaccines work
+    offlinePalace: {fileID: 4900000, guid: bc75f7efce79d473094c4d888ce981b2, type: 3}
+  - label: The French Revolution
+    offlinePalace: {fileID: 4900000, guid: cb3bba24d5b3148f380a775ebcebe35a, type: 3}
+  - label: Photosynthesis
+    offlinePalace: {fileID: 4900000, guid: b46400c027f3c41eebbe7c9f19a0c05f, type: 3}
+--- !u!114 &294295580
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 294295577}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9c22b98aa6251486b85cbf503aa0c0d8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MemoryPalace.ClaudePalaceClient
+  model: claude-sonnet-5-5
+  effort: low
+  maxTokens: 16000
+  serverSideFallbacks: 1
+  timeoutSeconds: 60
+  systemPrompt: {fileID: 4900000, guid: e4a4205513f29473fbd530e5573bf382, type: 3}
+  userPrompt: {fileID: 4900000, guid: 2a1a840cd594546e098c7562203261be, type: 3}
+  libraryKeys: {fileID: 4900000, guid: 45f5942edbe3b4017b534882166bd2df, type: 3}
+  apiSchema: {fileID: 4900000, guid: 324628790644e42b0845859b3ffe6700, type: 3}
+--- !u!4 &294295581
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 294295577}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.19304812, y: 0.18541701, z: -0.03717767, w: 0.96279323}
+  m_LocalPosition: {x: 0.24, y: 1.33, z: 0.6}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &312092343
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -12577,3 +12676,4 @@ SceneRoots:
   - {fileID: 1132500206}
   - {fileID: 694063532}
   - {fileID: 421423958}
+  - {fileID: 294295581}
