@@ -1,7 +1,10 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.XR.Hands;
 using UnityEngine.XR.Interaction.Toolkit;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
+using UnityEngine.XR.Interaction.Toolkit.Interactors;
 
 namespace MemoryPalace
 {
@@ -14,6 +17,14 @@ namespace MemoryPalace
         public float delay = 0.6f;
         [Tooltip("Seconds the glide back to the plinth takes.")]
         public float duration = 0.5f;
+        [Tooltip("Release the object if the hand holding it stops being tracked for this long (seconds). " +
+                 "PICO's hand input device keeps its last pinch state when a hand is lost, so without this " +
+                 "an object can stay stuck in mid-air. Hands-only app: controllers are not checked.")]
+        public float releaseWhenHandLostAfter = 0.3f;
+
+        static readonly List<XRHandSubsystem> s_HandSubsystems = new List<XRHandSubsystem>();
+        IXRSelectInteractor _holder;
+        float _handLostSince = -1f;
 
         XRGrabInteractable _grab;
         Transform _homeParent;
@@ -54,10 +65,36 @@ namespace MemoryPalace
         void OnGrabbed(SelectEnterEventArgs args)
         {
             if (_returning != null) { StopCoroutine(_returning); _returning = null; }
+            _holder = args.interactorObject;
+            _handLostSince = -1f;
+        }
+
+        void Update()
+        {
+            if (_holder == null || !_grab.isSelected) return;
+            if (IsHandTracked(_holder.handedness)) { _handLostSince = -1f; return; }
+            if (_handLostSince < 0f) { _handLostSince = Time.unscaledTime; return; }
+            if (Time.unscaledTime - _handLostSince >= releaseWhenHandLostAfter && _grab.interactionManager != null)
+                _grab.interactionManager.CancelInteractableSelection((IXRSelectInteractable)_grab); // -> OnReleased
+        }
+
+        // True when tracking state is unknown (no running XR Hands subsystem, e.g. in the Editor),
+        // so the object is only force-released on positive evidence that the hand is gone.
+        static bool IsHandTracked(InteractorHandedness handedness)
+        {
+            if (handedness == InteractorHandedness.None) return true;
+            s_HandSubsystems.Clear();
+            SubsystemManager.GetSubsystems(s_HandSubsystems);
+            foreach (var hands in s_HandSubsystems)
+                if (hands.running)
+                    return handedness == InteractorHandedness.Left ? hands.leftHand.isTracked : hands.rightHand.isTracked;
+            return true;
         }
 
         void OnReleased(SelectExitEventArgs args)
         {
+            _holder = null;
+            _handLostSince = -1f;
             if (!_hasHome || !isActiveAndEnabled) return;
             if (_returning != null) StopCoroutine(_returning);
             _returning = StartCoroutine(GlideHome());

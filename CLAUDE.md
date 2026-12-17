@@ -144,9 +144,10 @@ test hides the objects and lights each plinth green/red as you name them.
   (`python3 -I ~/Library/PICO/sdk/6.3/emulator/skills/emulator-test-server-client/client.py call @seq.json`,
   `op: inject_hand_sequence`, right hand, x/y = object's normalized screen pos, depthMeters ≈ 1.62 for a
   station 1.6 m away (range 0.05–2.0), open → pinch → move → release). Red cube lifted, carried, and
-  glided back to its plinth (`Builds/grab2-test.png`). No scene/code change was needed.
-- Eye-hand (gaze+pinch) attempt, 2026-12-17 (user approved the define + eye tracking; user pressed-Allow
-  approval given in this session for the Eye Tracking consent prompt):
+  glided back to its plinth (`Builds/grab2-test.png`). That pass was luck: see the release race below.
+- Eye-hand (gaze+pinch) attempt, 2026-12-17 — REVERTED the same day (user chose revert). Kept in git
+  as commit b6147c9 / branch `eye-hand-attempt`. (User approved the define + eye tracking; user gave
+  the Allow approval for the Eye Tracking consent prompt directly in this session.)
   - Changes: imported `PICO Interaction Demo` sample (pico_xr_package); Android define
     `ENABLE_PICO_INTERACTION_PACK` (via `PXR_Utils.SetDefineSymbols`; the sample's own delayCall setup didn't
     run with the Editor in background); `PXR_ProjectSetting.eyeTracking = 1` + `PXR_Manager.eyeTracking`;
@@ -157,15 +158,36 @@ test hides the objects and lights each plinth green/red as you name them.
     APK `Builds/MemoryPalace-20261217-165637.apk`.
   - Results in emulator: gaze grab FAILED (`Builds/gaze2-test.png`): app gets no valid eye pose
     (`[EyeGazeInteraction] GetEyeGazeLocation failed to locate space or invalid pose` every frame, even with
-    Test Server synthetic gaze); the red gaze cursor sits at view centre. Hand-on-object grab REGRESSED
-    (`Builds/hand2-test.png`, `hand2-later-170656.png`): cube lifts and moves, but stays floating after
-    release (never deselected / never returns). Before this change the same test passed.
+    Test Server synthetic gaze); the red gaze cursor sits at view centre. Hand-on-object grab left the
+    cube floating after release (`Builds/hand2-test.png`), but the reverted build did the same, so that
+    was the release race below, not the eye-hand change.
   - The "giant hand" is the emulator's own eye_hand-mode idle hand (appears as soon as mode = eye_hand,
     reported as tracked), not a frozen stale pose; HideHandWhenUntracked correctly leaves it visible.
   - Emulator gotchas: relaunching the app resets input mode to controller (re-run
     `pico-cli emulator input mode eye_hand`); the Interaction Pack starts eye tracking only once.
-- Next: decide revert vs debug of the eye-hand change (see above); webcam hands; real package id; git +
-  GitHub repo; perks portal.
+- Revert (2026-12-17, main): scene hand rig restored to the pre-eye-hand wiring (Aim Pose = `XRI {L,R}/Aim
+  Position|Rotation|Tracking State`; Select = XRI sample `ReleaseThresholdButtonReader` 1.0/0.9 copied from
+  `XR Origin Hands (XR Rig).prefab`; sphere + curve casters and attach on Aim Pose; `PICO.Interaction`
+  removed); define removed; `eyeTracking` 0 in PXR_ProjectSetting and PXR_Manager; `Assets/Samples/PICO XR`
+  deleted (its editor script re-adds `ENABLE_PICO_INTERACTION_PACK` whenever it's missing; files are on
+  the `eye-hand-attempt` branch). `HideHandWhenUntracked` kept (renderers only; unverified on device).
+- RELEASE RACE (root cause of objects stuck in mid-air): PICO's `PXRHandSubsystemProvider` only calls
+  `PicoHandInteraction.UpdateHand` while `jointLocations.isActive != 0`, so when a hand goes inactive the
+  pinch device keeps its last state (pinch pressed, tracked) forever. If the app misses the release frames,
+  the grab never ends. Fix in our code: `ReturnToPlinth` cancels the selection
+  (`XRInteractionManager.CancelInteractableSelection`) when the holding hand's `XRHandSubsystem` hand is
+  untracked for `releaseWhenHandLostAfter` (0.3 s); the normal glide-home then runs. The hand's ray can still
+  stay frozen on screen after a hand is lost (cosmetic, not fixed).
+- An incremental build kept the old `EYE_TRACKING` permission: PXR_BuildProcessor's native branch adds it
+  but never removes it, and the Gradle project in `Library/Bee` persists. Build with
+  `--options '["CleanBuildCache","DetailedBuildReport"]'` after removing a PICO capability.
+- Current APK: `Builds/MemoryPalace-20261217-172814.apk` (clean build; requests HAND_TRACKING only).
+  Hand-on-object grab test passed twice in a row: lift, carry, glide back (`Builds/fix-test.png`,
+  `Builds/fix2-test.png`).
+- Git: local repo, branch `main` (+ `eye-hand-attempt`). No remote yet; the parent session will set up the
+  public GitHub repo and rewrite b6147c9's author email before pushing.
+- Next: webcam hands; real package id; turn off `logRenderCheck`; GitHub repo; perks portal; optionally
+  retry eye-hand once it's clear whether the emulator gives apps eye data (ask on PICO Discord).
 
 <!-- pico-cli:plugin-context:pico-unity-agentic-tools:start -->
 @./PICO-UNITY-AGENTIC-TOOLS.AGENTS.md
