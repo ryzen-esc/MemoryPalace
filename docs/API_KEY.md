@@ -32,10 +32,10 @@ Alternatively, start Unity with the `ANTHROPIC_API_KEY` environment variable set
 Install and launch the app once, so Android creates its data folder, then push the file into it:
 
 ```bash
-pico-cli files push claude_key.txt /sdcard/Android/data/com.pico.xr.template/files/claude_key.txt --device emulator-5554
+pico-cli files push claude_key.txt /sdcard/Android/data/com.ryzenesc.memorypalace/files/claude_key.txt --device emulator-5554
 ```
 
-(`com.pico.xr.template` is the app's current package id; change it in the path if the
+(`com.ryzenesc.memorypalace` is the app's current package id; change it in the path if the
 package id changes. With plain adb: `adb push claude_key.txt <same remote path>`.)
 
 Restart the app. Pressing a topic now shows "Building your palace..." and then a room built live by Claude.
@@ -43,7 +43,7 @@ Restart the app. Pressing a topic now shows "Building your palace..." and then a
 To remove the key from the device:
 
 ```bash
-pico-cli files rm /sdcard/Android/data/com.pico.xr.template/files/claude_key.txt --device emulator-5554
+pico-cli files rm /sdcard/Android/data/com.ryzenesc.memorypalace/files/claude_key.txt --device emulator-5554
 ```
 
 ## What the app sends

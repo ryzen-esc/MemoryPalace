@@ -78,6 +78,25 @@ test hides the objects and lights each plinth green/red as you name them.
 - Ask before accepting any license/EULA or passing `--yes`/`--accept-*` flags (one `--yes` on
   `pico-cli emulator install` silently accepted the PICO Emulator license; user later agreed).
 
+## Roadmap to submission (approved by user 2026-12-17)
+Target: feature-complete Jan 18, submission package ready Jan 25 (deadline Feb 1, 2027). Full plan:
+`~/.claude/plans/cached-weaving-pretzel-of-18aa6b8b-fae4-477d-9e70-04ee367a055d.md`.
+User decisions: **virtual hall, NOT passthrough** (user doesn't want their real room shown, ever); judges get
+live rooms through a **small capped proxy** (Cloudflare Worker; user creates accounts, secrets and an Anthropic
+spend limit themselves); voice = **narration on grab + spoken topic** (recall answers stay pinch choices);
+license **MIT**; package id **com.ryzenesc.memorypalace**.
+- Phase 0 hygiene: DONE 2026-12-17 (package id, `logRenderCheck` off, 7 safe PICO validation fixes, LICENSE,
+  README skeleton). Keystore / Project Key / teleport-layer validation items deliberately skipped.
+- Phase 1: virtual hall (CC0 kits, URP lighting, panels moved off stations 3/5, stronger current-station glow)
+  + real models for the 28 palace keys, then all 48 (CC0 -> Tripo perk credits -> PICO SGS; scripted Blender
+  -> GLB in `art/models/`, `art/CREDITS.md`; import via `com.plattar.unitygltf` into `ObjectLibrary`).
+- Phase 2: proxy in `proxy/` (POST /palace {topic}; per-IP + daily caps) and a proxy mode in
+  `ClaudePalaceClient` (URL in config, no secrets in the APK).
+- Phase 3: voice spike (PICO on-device TTS/ASR? emulator mic?), then narration + spoken topic.
+- Phase 4: first-run flow, SFX, hover-colour fix, webcam hands, playtest.
+- Phase 5: README (build/run + judge script), GitHub release APK, <3 min demo video (real emulator footage),
+  Devpost form.
+
 ## Status (2026-12-17)
 - Done: toolchain installed, Unity signed in + Personal license, emulator 6.3.1 installed, palace schema + library +
   prompt + demo topic, core C# (PalaceData, ObjectLibrary, PalaceBuilder, PalaceStation, RecallTest;
@@ -109,7 +128,7 @@ test hides the objects and lights each plinth green/red as you name them.
   (`unity build` spawns a batch Editor that can't share the project). First build failed at Gradle (couldn't
   resolve AGP 9.1.1; likely a network blip); the rebuild succeeded: `Builds/MemoryPalace-20261217-161518.apk`,
   58 MB. A failed build leaves an off-screen "OK" alert that blocks every `unity command`: dismiss it (window
-  at x≈4550). Package id is still the template's `com.pico.xr.template`: rename before submission.
+  at x≈4550). Package id renamed to `com.ryzenesc.memorypalace` (2026-12-17, user choice).
   Play mode under `script eval isPlaying=true` freezes at frame 2 when the Editor is in the background; use
   `unity command editor.playmode start`.
 - Emulator: AVD `PICO_Emulator_6_3` (emulator-5554). APK installed and launched; first launch shows PICO's

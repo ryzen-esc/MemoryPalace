@@ -563,7 +563,7 @@ MonoBehaviour:
   objectSize: 0.35
   appearStagger: 0.45
   grabbableObjects: 1
-  logRenderCheck: 1
+  logRenderCheck: 0
   plinthMaterial: {fileID: 2100000, guid: 9be8dfd8381284499a6724c76177cc61, type: 2}
   placeholderMaterial: {fileID: 2100000, guid: 78b0af3126a00495cb975fe94f68b2b0, type: 2}
   labelFont: {fileID: 0}
