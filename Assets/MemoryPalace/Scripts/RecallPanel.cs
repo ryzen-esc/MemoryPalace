@@ -9,7 +9,8 @@ namespace MemoryPalace
     //   question -> "Station 3 of 7: what was here?" + answer choices
     //   feedback -> "Right!" / "It was: ..." for a moment, then the next station
     //   done  -> "5 / 7 remembered" + "Try again" / "Show room again"
-    // Faces the player along its +Z axis; place this object in the scene.
+    // The panel's front faces its -Z axis (toward the player); the object's origin is the
+    // board's centre. Place (and tilt) this object in the scene.
     public class RecallPanel : MonoBehaviour
     {
         public RecallTest test;
@@ -23,6 +24,10 @@ namespace MemoryPalace
         public Vector2 buttonSize = new Vector2(0.30f, 0.055f);
         public float buttonGap = 0.012f;
         public float buttonDepth = 0.025f;
+        [Tooltip("Space above the buttons for the header and the prompt.")]
+        public float headerHeight = 0.12f;
+        public float margin = 0.02f;
+        public float buttonFontSize = 0.24f;
 
         const int Slots = 3;
         readonly PanelButton[] _buttons = new PanelButton[Slots];
@@ -36,21 +41,22 @@ namespace MemoryPalace
         {
             if (test == null || builder == null) { Debug.LogWarning("[MemoryPalace] RecallPanel needs a RecallTest and a PalaceBuilder."); return; }
             float columnHeight = Slots * buttonSize.y + (Slots - 1) * buttonGap;
-            float top = columnHeight / 2f;
+            float boardH = columnHeight + headerHeight + 2f * margin;
+            float top = boardH / 2f - margin, gridTop = top - headerHeight;
 
-            PanelKit.Box("Board", transform, new Vector3(0f, 0.06f, buttonDepth),
-                new Vector3(buttonSize.x + 0.05f, columnHeight + 0.21f, 0.01f), PanelKit.BoardColor, material);
-            _header = PanelKit.Text("Header", transform, new Vector3(0f, top + 0.115f, 0f), 0.30f, "",
-                new Vector2(buttonSize.x + 0.03f, 0.06f), font);
-            _prompt = PanelKit.Text("Prompt", transform, new Vector3(0f, top + 0.045f, 0f), 0.24f, "",
-                new Vector2(buttonSize.x + 0.03f, 0.07f), font);
+            PanelKit.Box("Board", transform, new Vector3(0f, 0f, buttonDepth),
+                new Vector3(buttonSize.x + 2f * margin, boardH, 0.01f), PanelKit.BoardColor, material);
+            _header = PanelKit.Text("Header", transform, new Vector3(0f, top - 0.022f, 0f), 0.30f, "",
+                new Vector2(buttonSize.x, 0.045f), font);
+            _prompt = PanelKit.Text("Prompt", transform, new Vector3(0f, gridTop + (headerHeight - 0.045f) / 2f, 0f), 0.22f, "",
+                new Vector2(buttonSize.x, headerHeight - 0.05f), font);
 
             for (int i = 0; i < Slots; i++)
             {
                 int slot = i;
-                float y = top - buttonSize.y / 2f - i * (buttonSize.y + buttonGap);
+                float y = gridTop - buttonSize.y / 2f - i * (buttonSize.y + buttonGap);
                 _buttons[i] = PanelButton.Create("Choice " + (i + 1), transform, new Vector3(0f, y, 0f),
-                    buttonSize, buttonDepth, "", 0.24f, material, font);
+                    buttonSize, buttonDepth, "", buttonFontSize, material, font);
                 _buttons[i].Pressed += () => OnPressed(slot);
             }
 

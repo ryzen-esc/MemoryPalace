@@ -5,9 +5,9 @@ using UnityEngine;
 
 namespace MemoryPalace
 {
-    // Turns a chosen topic into a room: asks Claude when an API key is set up, and
-    // otherwise (or on any failure) builds the bundled offline palace for that topic,
-    // so a room always builds.
+    // Turns a chosen topic into a room: asks Claude (through the proxy if its URL is set,
+    // else with a developer key), and otherwise (or on any failure) builds the bundled
+    // offline palace for that topic, so a room always builds.
     public class PalaceDirector : MonoBehaviour
     {
         [Serializable]
@@ -39,9 +39,9 @@ namespace MemoryPalace
         {
             SetBusy(true);
             Debug.Log($"[MemoryPalace] Topic chosen: {topic.label}");
-            if (client == null || !client.HasApiKey)
+            if (client == null || !client.CanRequest)
             {
-                BuildOffline(topic, "Offline palace: no Claude API key set up");
+                BuildOffline(topic, "Offline palace (live rooms not set up)");
                 SetBusy(false);
                 yield break;
             }
@@ -58,7 +58,7 @@ namespace MemoryPalace
             }
             else
             {
-                BuildOffline(topic, $"Claude unavailable ({error}).\nShowing an offline palace.");
+                BuildOffline(topic, $"{Capitalise(error)}.\nShowing an offline palace.");
             }
             SetBusy(false);
         }
@@ -71,6 +71,9 @@ namespace MemoryPalace
             SetStatus(status);
             Debug.Log($"[MemoryPalace] Built offline palace '{asset.name}': {status.Replace('\n', ' ')}");
         }
+
+        static string Capitalise(string s) =>
+            string.IsNullOrEmpty(s) ? "Live room failed" : char.ToUpperInvariant(s[0]) + s.Substring(1).TrimEnd('.');
 
         void SetStatus(string status) { Status = status; StatusChanged?.Invoke(status); }
         void SetBusy(bool busy) { Busy = busy; BusyChanged?.Invoke(busy); }

@@ -8,7 +8,8 @@ namespace MemoryPalace
     {
         static readonly Color CorrectColor = new Color(0.3f, 0.9f, 0.5f);
         static readonly Color WrongColor = new Color(0.9f, 0.35f, 0.3f);
-        static readonly Color HighlightEmission = new Color(0.55f, 0.45f, 0.12f);
+        static readonly Color HighlightEmission = new Color(0.95f, 0.70f, 0.20f);
+        static readonly Color HighlightLabel = new Color(1f, 0.82f, 0.35f);
 
         public IdeaData Idea { get; private set; }
         public GameObject ObjectInstance { get; private set; }
@@ -18,18 +19,30 @@ namespace MemoryPalace
         Renderer _plinth;
         TMPro.TextMeshPro _label;
         string _fullLabel;
-        Color _baseColor;
+        Color _baseColor, _labelColor = Color.white;
+        GameObject _beacon;
+        Material _beaconMaterial;
+        Color _beaconColor;
+        bool _highlighted;
+        Color _verdictEmission = Color.black; // kept after the verdict, restored when the highlight ends
         float _appearStart = -1f, _appearDuration = 0.6f;
         Vector3 _targetScale;
         Coroutine _hiding;
 
-        public void Init(IdeaData idea, GameObject obj, Renderer plinth, TMPro.TextMeshPro label, float appearDelay)
+        public void Init(IdeaData idea, GameObject obj, Renderer plinth, TMPro.TextMeshPro label, GameObject beacon, float appearDelay)
         {
             Idea = idea;
             ObjectInstance = obj;
             _plinth = plinth;
             _label = label;
             _fullLabel = label ? label.text : idea.title;
+            if (label) _labelColor = label.color;
+            _beacon = beacon;
+            if (beacon)
+            {
+                _beaconMaterial = beacon.GetComponent<Renderer>().sharedMaterial;
+                _beaconColor = _beaconMaterial.GetColor("_BaseColor");
+            }
             _baseColor = plinth.material.color;
             _targetScale = obj.transform.localScale;
             obj.transform.localScale = Vector3.zero;
@@ -38,6 +51,7 @@ namespace MemoryPalace
 
         void Update()
         {
+            if (_highlighted) Pulse();
             if (_appearStart < 0f || ObjectInstance == null) return;
             float t = Mathf.Clamp01((Time.time - _appearStart) / _appearDuration);
             // Ease-out-back so objects "pop" into place.
@@ -52,7 +66,7 @@ namespace MemoryPalace
         public void SetHidden(bool hidden, bool animate = false)
         {
             Hidden = hidden;
-            if (_label) _label.text = hidden ? Idea.order.ToString() : _fullLabel;
+            UpdateLabel();
             if (ObjectInstance == null) return;
             if (_hiding != null) { StopCoroutine(_hiding); _hiding = null; }
 
@@ -85,11 +99,35 @@ namespace MemoryPalace
             _hiding = null;
         }
 
-        // A soft glow on the plinth marking the station being tested.
+        // Marks the station being tested, visible from anywhere in the hall: a pulsing gold
+        // glow on the plinth, a column of light above it and a gold "?" label.
         public void SetHighlight(bool on)
         {
+            _highlighted = on;
+            if (_beacon) _beacon.SetActive(on);
             _plinth.material.EnableKeyword("_EMISSION");
-            _plinth.material.SetColor("_EmissionColor", on ? HighlightEmission : Color.black);
+            if (on) Pulse();
+            else _plinth.material.SetColor("_EmissionColor", _verdictEmission);
+            UpdateLabel();
+        }
+
+        void Pulse()
+        {
+            float k = 0.5f + 0.5f * Mathf.Sin(Time.time * 4f); // ~0.6 pulses a second
+            _plinth.material.SetColor("_EmissionColor", HighlightEmission * Mathf.Lerp(0.35f, 0.9f, k));
+            if (_beaconMaterial)
+            {
+                var c = _beaconColor;
+                c.a *= Mathf.Lerp(0.55f, 1f, k);
+                _beaconMaterial.SetColor("_BaseColor", c);
+            }
+        }
+
+        void UpdateLabel()
+        {
+            if (!_label) return;
+            _label.text = !Hidden ? _fullLabel : _highlighted ? $"{Idea.order}  ?" : Idea.order.ToString();
+            _label.color = _highlighted ? HighlightLabel : _labelColor;
         }
 
         // Reveal with the verdict: object back on its plinth, plinth green or red.
@@ -98,13 +136,15 @@ namespace MemoryPalace
             Recalled = correct;
             SetHidden(false, animate: true);
             _plinth.material.color = correct ? CorrectColor : WrongColor;
+            _verdictEmission = _plinth.material.color * (correct ? 0.6f : 0.35f);
             _plinth.material.EnableKeyword("_EMISSION");
-            _plinth.material.SetColor("_EmissionColor", _plinth.material.color * (correct ? 0.6f : 0.35f));
+            _plinth.material.SetColor("_EmissionColor", _verdictEmission);
         }
 
         public void ResetVisual()
         {
             Recalled = false;
+            _verdictEmission = Color.black;
             _plinth.material.color = _baseColor;
             _plinth.material.SetColor("_EmissionColor", Color.black);
         }

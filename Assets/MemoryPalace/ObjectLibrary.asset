@@ -1,0 +1,159 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: be5c54ae547b345ec92929e54a57b248, type: 3}
+  m_Name: ObjectLibrary
+  m_EditorClassIdentifier: Assembly-CSharp::MemoryPalace.ObjectLibrary
+  entries:
+  - key: crown
+    prefab: {fileID: 695545475200577646, guid: 541d93f98278e4bc7bb52a4de92b0288, type: 3}
+    placeholder: 2
+  - key: rope-knot
+    prefab: {fileID: 3549847998140739864, guid: d5da85ddab2544b47ad740274a434605, type: 3}
+    placeholder: 2
+  - key: sword
+    prefab: {fileID: 3979041343084515394, guid: 0bce657f5e8514db6a338fd7fe1e95f8, type: 3}
+    placeholder: 1
+  - key: shield
+    prefab: {fileID: 8383254439887642983, guid: b25e7d7ee835c4239968f7d4793155e1, type: 3}
+    placeholder: 2
+  - key: cannon
+    prefab: {fileID: 8441514028299134917, guid: a932aec24561d43e6b1ae0deeea4b8b0, type: 3}
+    placeholder: 2
+  - key: ship
+    prefab: {fileID: 2245307675914221628, guid: 7b2570961f656437a8d8900d989c313b, type: 3}
+    placeholder: 3
+  - key: factory
+    prefab: {fileID: 7307780079681306848, guid: a97cef7fcc3af4ce394808554c91a41c, type: 3}
+    placeholder: 3
+  - key: flag
+    prefab: {fileID: 8193362882411554335, guid: 503cb56e382cd41569364aa6a73de796, type: 3}
+    placeholder: 3
+  - key: globe
+    prefab: {fileID: 7683099287172534544, guid: eacd4ef82453446ef82c297789d0e1b0, type: 3}
+    placeholder: 0
+  - key: map
+    prefab: {fileID: 6589752979933106980, guid: b522bac0bc8f14a56a5976f3cbd60832, type: 3}
+    placeholder: 3
+  - key: scroll
+    prefab: {fileID: 1140608670875371992, guid: 74c455602bdb64f82a066e1c02b39f28, type: 3}
+    placeholder: 1
+  - key: book
+    prefab: {fileID: 7562210686103274884, guid: 2d6aa39638041471d847f268a6e845c8, type: 3}
+    placeholder: 3
+  - key: quill
+    prefab: {fileID: 3039893030817808672, guid: 502671ac28b7343a2949fe6772f1a72c, type: 3}
+    placeholder: 1
+  - key: pistol
+    prefab: {fileID: 4944583845047630149, guid: 9fdd3303cc7884b4ba9f90e401342f07, type: 3}
+    placeholder: 1
+  - key: powder-keg
+    prefab: {fileID: 7063753107671834225, guid: 9106c5cc322bf4b5aa4b59b3f197aba9, type: 3}
+    placeholder: 2
+  - key: domino-row
+    prefab: {fileID: 3408299760356354500, guid: 8fed85fcb4de6497fb4b3c2575316eb5, type: 3}
+    placeholder: 3
+  - key: chain
+    prefab: {fileID: 1249943317200833436, guid: d722e56bf96f9400aac18a8cb4d21872, type: 3}
+    placeholder: 2
+  - key: scales
+    prefab: {fileID: 905665108199250100, guid: 6ad3317b30b4d465d90a37204195e25e, type: 3}
+    placeholder: 2
+  - key: hourglass
+    prefab: {fileID: 8156495743459155593, guid: f0290087ae86e47a78663beeddb19bd3, type: 3}
+    placeholder: 2
+  - key: clock
+    prefab: {fileID: 337422912394819856, guid: 62bae10f8724140ae8751d82f602d4e9, type: 3}
+    placeholder: 2
+  - key: key
+    prefab: {fileID: 7037023596103820640, guid: 59e3e6335dad945148d403291a351000, type: 3}
+    placeholder: 1
+  - key: lock
+    prefab: {fileID: 4122555906278707274, guid: 57fc1bfc13c2d4a09ad4b58ccd77c016, type: 3}
+    placeholder: 3
+  - key: lightbulb
+    prefab: {fileID: 2114646231236875606, guid: e8ea6599c4bbd4e4191a61aed6364385, type: 3}
+    placeholder: 0
+  - key: gear
+    prefab: {fileID: 7996022452207810400, guid: 24483968b8e284ab5b8d0c5ea49c7a0e, type: 3}
+    placeholder: 2
+  - key: magnet
+    prefab: {fileID: 2333293852774154999, guid: 8c98ee63e2f324457b8c5979f8fa9cba, type: 3}
+    placeholder: 2
+  - key: atom
+    prefab: {fileID: 281504382353838520, guid: be8f57b7d1dd841c5b4f2b34218f3f98, type: 3}
+    placeholder: 0
+  - key: dna
+    prefab: {fileID: 8165031437106066096, guid: 6c5609ebf1b5843d4b3a80261f728611, type: 3}
+    placeholder: 1
+  - key: flask
+    prefab: {fileID: 4745652095352423686, guid: c97946d3da4524d84815a3b7acabf865, type: 3}
+    placeholder: 0
+  - key: microscope
+    prefab: {fileID: 2054203207323797425, guid: 01efe59ce31bd4143b152ab3235b33c9, type: 3}
+    placeholder: 1
+  - key: telescope
+    prefab: {fileID: 5829090080162446931, guid: 2234bff454a6c4194a186357f0e682c8, type: 3}
+    placeholder: 1
+  - key: planet
+    prefab: {fileID: 2572908709182046703, guid: 2c0ba54219fda46d3a06e0d2ff7e8335, type: 3}
+    placeholder: 0
+  - key: sun
+    prefab: {fileID: 3112534398180964138, guid: 9a9d0c28ae5304944a397a2bdd31fbf4, type: 3}
+    placeholder: 0
+  - key: tree
+    prefab: {fileID: 5205846498067283808, guid: c2a83ff636de04ba2ab0cfb4963e7a6e, type: 3}
+    placeholder: 1
+  - key: seed
+    prefab: {fileID: 3968049544303806539, guid: 9a0214cd792504c0a8e5f9f2e96ddaa4, type: 3}
+    placeholder: 0
+  - key: heart
+    prefab: {fileID: 2000807492125381415, guid: 1b12fcf8b17dc4bffba22a5d68d103a1, type: 3}
+    placeholder: 0
+  - key: brain
+    prefab: {fileID: 753546185944790854, guid: 378125be031f64cc6af10d13d6700fc7, type: 3}
+    placeholder: 0
+  - key: coin-stack
+    prefab: {fileID: 7263130926003966763, guid: ae147536d1ff144f483ea2e20a38790d, type: 3}
+    placeholder: 2
+  - key: money-bag
+    prefab: {fileID: 1759749846187383156, guid: 9945c47dcfcc643c4988940b94f551d1, type: 3}
+    placeholder: 0
+  - key: bridge
+    prefab: {fileID: 5481607611374073958, guid: fc3df5822f7b145768ab316c277c4c00, type: 3}
+    placeholder: 3
+  - key: wall
+    prefab: {fileID: 7447344738082913033, guid: fe825f43f370c4af29ce718fa1e14992, type: 3}
+    placeholder: 3
+  - key: ladder
+    prefab: {fileID: 2129998544913943814, guid: d3f123a19198f4e0789d893f88e04d7e, type: 3}
+    placeholder: 3
+  - key: trophy
+    prefab: {fileID: 250777271716121681, guid: 7cb09a2f39c7c45e99813dc35a8f5b19, type: 3}
+    placeholder: 2
+  - key: megaphone
+    prefab: {fileID: 4855040152676364452, guid: 0a0453a0cd87b4704ade8b40713e4a27, type: 3}
+    placeholder: 2
+  - key: newspaper
+    prefab: {fileID: 3350770005478626856, guid: 241ae26b5d9cf4a22894ee10476e33df, type: 3}
+    placeholder: 3
+  - key: train
+    prefab: {fileID: 1247019700072190562, guid: eee2a2432bc5940bc83fa99587737b9e, type: 3}
+    placeholder: 3
+  - key: eagle
+    prefab: {fileID: 0}
+    placeholder: 0
+  - key: lion
+    prefab: {fileID: 0}
+    placeholder: 0
+  - key: bear
+    prefab: {fileID: 0}
+    placeholder: 0

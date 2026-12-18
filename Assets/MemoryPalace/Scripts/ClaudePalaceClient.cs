@@ -7,10 +7,12 @@ using UnityEngine.Networking;
 
 namespace MemoryPalace
 {
-    // Asks Claude for a palace on a topic through the Messages API (raw HTTP with
-    // UnityWebRequest), with the reply constrained to palace.schema.json by structured
-    // outputs. The API key is read at runtime from a local file: it is never stored in the
-    // project, the scene or the APK. See docs/API_KEY.md.
+    // Asks Claude for a palace on a topic. Two routes, tried in this order:
+    //   1. Proxy mode (public APK): POST <proxyUrl>/palace {"topic": "..."} to the Memory
+    //      Palace proxy (proxy/CONTRACT.md), which holds the API key server-side.
+    //   2. Direct mode (development): the Messages API with a developer key read at runtime
+    //      from a local file, never stored in the project, the scene or the APK (docs/API_KEY.md).
+    // Either way the reply is constrained to palace.schema.json and checked before use.
     public class ClaudePalaceClient : MonoBehaviour
     {
         public const string KeyFileName = "claude_key.txt";
@@ -18,7 +20,11 @@ namespace MemoryPalace
         const string ApiVersion = "2026-10-21";
         const string FallbackBeta = "server-side-fallback-2026-07-01";
 
-        [Header("Request")]
+        [Header("Proxy (public, no secret)")]
+        [Tooltip("Proxy URL and timeout. Empty URL: skip the proxy and use a developer key file if present.")]
+        public PalaceServiceConfig config;
+
+        [Header("Direct request (developer key)")]
         public string model = "claude-sonnet-5-5";
         [Tooltip("output_config.effort: low, medium, high, xhigh or max. Lower answers faster.")]
         public string effort = "low";
@@ -43,6 +49,9 @@ namespace MemoryPalace
             Path.GetFullPath(Path.Combine(Application.dataPath, "..", ".secrets", KeyFileName));
 
         public bool HasApiKey => !string.IsNullOrEmpty(LoadApiKey());
+        public bool HasProxy => config != null && config.HasProxy;
+        // Whether a live room can be asked for at all (proxy URL set, or a developer key).
+        public bool CanRequest => HasProxy || HasApiKey;
 
         static string LoadApiKey()
         {
@@ -61,8 +70,112 @@ namespace MemoryPalace
             catch (Exception) { return null; } // unreadable file counts as no key; never log its contents
         }
 
-        // Runs as a coroutine. Exactly one of onPalace / onError is called.
+        // Runs as a coroutine. Exactly one of onPalace / onError is called; the error is a short
+        // reason fit for the status line. Proxy URL first, then the developer key.
         public IEnumerator RequestPalace(string topic, Action<PalaceData> onPalace, Action<string> onError)
+        {
+            if (HasProxy) return RequestViaProxy(topic, onPalace, onError);
+            return RequestDirect(topic, onPalace, onError);
+        }
+
+        IEnumerator RequestViaProxy(string topic, Action<PalaceData> onPalace, Action<string> onError)
+        {
+            topic = (topic ?? "").Trim();
+            string url = config.proxyUrl.Trim().TrimEnd('/') + "/palace";
+            if (!url.StartsWith("https://", StringComparison.OrdinalIgnoreCase) &&
+                !url.StartsWith("http://", StringComparison.OrdinalIgnoreCase))
+            { onError?.Invoke("proxy URL is not a web address"); yield break; }
+
+            Busy = true;
+            float started = Time.realtimeSinceStartup;
+            UnityWebRequest request = null;
+            string error = null;
+            try
+            {
+                request = new UnityWebRequest(url, UnityWebRequest.kHttpVerbPOST);
+                // Exactly {"topic": "..."}; the proxy refuses any other key. No Origin header.
+                request.uploadHandler = new UploadHandlerRaw(Encoding.UTF8.GetBytes("{\"topic\":" + Json(topic) + "}"));
+                request.downloadHandler = new DownloadHandlerBuffer();
+                request.timeout = Mathf.Max(65, config.proxyTimeoutSeconds);
+                request.SetRequestHeader("Content-Type", "application/json");
+            }
+            catch (Exception e) { error = "proxy URL is invalid (" + e.Message + ")"; }
+
+            if (error == null)
+            {
+                UnityWebRequestAsyncOperation op = null;
+                try { op = request.SendWebRequest(); }
+                catch (Exception e) { error = "proxy request failed (" + e.Message + ")"; }
+                if (op != null) yield return op; // the transfer itself runs off the main thread
+            }
+            Busy = false;
+            float seconds = Time.realtimeSinceStartup - started;
+
+            PalaceData palace = null;
+            if (error == null)
+            {
+                if (request.result == UnityWebRequest.Result.ConnectionError)
+                    error = "can't reach the live-room server (" + request.error + ")";
+                else if (request.responseCode != 200)
+                    error = DescribeProxyError(request.responseCode, request.downloadHandler?.text, out _);
+                else
+                {
+                    try
+                    {
+                        palace = PalaceData.FromJson(request.downloadHandler.text);
+                        error = Check(palace);
+                        if (error != null) palace = null;
+                    }
+                    catch (Exception e) { error = "live room was unreadable (" + e.Message + ")"; }
+                }
+            }
+
+            if (palace != null)
+            {
+                string answeredBy = request.GetResponseHeader("X-Palace-Model");
+                string left = request.GetResponseHeader("X-RateLimit-Remaining");
+                Debug.Log($"[MemoryPalace] Proxy built '{palace.title}' ({palace.ideas.Length} ideas) in {seconds:F1}s" +
+                          $" (model {answeredBy ?? "?"}, rooms left this hour {left ?? "?"})");
+                request.Dispose();
+                onPalace?.Invoke(palace);
+            }
+            else
+            {
+                Debug.LogWarning($"[MemoryPalace] Proxy request failed after {seconds:F1}s: {error}");
+                request?.Dispose();
+                onError?.Invoke(error);
+            }
+        }
+
+        // Turns a proxy error ({"error":{"code","message"}}, proxy/CONTRACT.md) into the short
+        // text the contract suggests for the status line. Public for tests.
+        public static string DescribeProxyError(long status, string body, out string code)
+        {
+            code = null;
+            try { code = JsonUtility.FromJson<ErrorResponse>(body ?? "")?.error?.code; } catch (Exception) { }
+            switch (code)
+            {
+                case "invalid_topic": return "Try a different topic";
+                case "topic_refused": return "Claude declined this topic";
+                case "rate_limited": return "Live rooms used up for now";
+                case "daily_cap_reached": return "Live rooms used up for today";
+                case "upstream_auth":
+                case "upstream_rejected":
+                case "not_configured": return "Live rooms are offline";
+                case "upstream_busy": return "Claude is busy, try again shortly";
+                case "upstream_timeout": return "Live room timed out";
+                case "palace_cut_off":
+                case "bad_palace":
+                case "upstream_unreachable":
+                case "upstream_error":
+                case "internal_error": return "Live room failed";
+                case null:
+                case "": return $"live-room server error {status}";
+                default: return $"live-room server error {status} ({code})"; // app bug or wrong URL
+            }
+        }
+
+        IEnumerator RequestDirect(string topic, Action<PalaceData> onPalace, Action<string> onError)
         {
             var key = LoadApiKey();
             if (string.IsNullOrEmpty(key)) { onError?.Invoke("no API key"); yield break; }
@@ -209,6 +322,7 @@ namespace MemoryPalace
         [Serializable] class MessageResponse { public string stop_reason; public ContentBlock[] content; }
         [Serializable] class ContentBlock { public string type; public string text; }
         [Serializable] class ErrorResponse { public ErrorBody error; }
-        [Serializable] class ErrorBody { public string type; public string message; }
+        // Messages API errors carry `type`; proxy errors carry `code` (proxy/CONTRACT.md).
+        [Serializable] class ErrorBody { public string type; public string code; public string message; }
     }
 }
