@@ -1,0 +1,29 @@
+{
+  "name": "memory-palace-proxy",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Cloudflare Worker that builds Memory Palace rooms with Claude, with per-IP and daily caps, so the public APK carries no API key.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "sync": "node scripts/sync-design.mjs",
+    "check-sync": "node scripts/sync-design.mjs --check",
+    "types": "wrangler types src/worker-configuration.d.ts",
+    "typecheck": "wrangler types src/worker-configuration.d.ts > /dev/null && tsc --noEmit -p . && tsc --noEmit -p test",
+    "test": "npm run check-sync && vitest run",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.22.0"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "^1.13.0",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.172.1"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

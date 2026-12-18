@@ -1,0 +1,31 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "memory-palace-proxy",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+
+  // Public URL: https://memory-palace-proxy.<your-subdomain>.workers.dev
+  "workers_dev": true,
+  // No extra per-version preview URLs: one public endpoint, one set of limits.
+  "preview_urls": false,
+
+  // Workers Logs: one line per request (status, error code, time). Never the key,
+  // the topic text or the IP.
+  "observability": { "enabled": true },
+
+  // Abuse limits. Change them here (then `npx wrangler deploy`) or in the dashboard.
+  // DAILY_CAP = "0" switches live rooms off: the app then builds offline rooms.
+  "vars": {
+    "PER_IP_PER_HOUR": "5",
+    "DAILY_CAP": "100"
+  },
+
+  // One SQLite-backed Durable Object keeps exact counters (free plan supports SQLite DOs).
+  "durable_objects": {
+    "bindings": [{ "name": "LIMITER", "class_name": "Limiter" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Limiter"] }]
+
+  // ANTHROPIC_API_KEY is a secret: `npx wrangler secret put ANTHROPIC_API_KEY`.
+  // Never put it in this file.
+}
