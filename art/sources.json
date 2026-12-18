@@ -1,0 +1,445 @@
+{
+  "note": "Where each library model comes from. Paths are relative to art/. Generated 2026-12-17.",
+  "missing": {
+    "eagle": "no CC0 model on Poly Pizza; too organic to build by script. Candidate for Tripo.",
+    "lion": "no CC0 model on Poly Pizza; too organic to build by script. Candidate for Tripo.",
+    "bear": "no CC0 model on Poly Pizza; too organic to build by script. Candidate for Tripo."
+  },
+  "objects": {
+    "crown": {
+      "source": "polypizza",
+      "file": "_downloads/polypizza/crown__i0PZVuVlYv.glb",
+      "title": "Crown",
+      "author": "Quaternius",
+      "licence": "CC0 1.0",
+      "page": "https://poly.pizza/m/i0PZVuVlYv",
+      "download": "https://static.poly.pizza/1381b02a-8310-437b-a2a7-82cab0a94a4c.glb",
+      "sourceTris": 840,
+      "verified": "2026-12-17: licence read from the Poly Pizza model page (\"Public Domain (CC0)\", Licence CC0 1.0)"
+    },
+    "rope-knot": {
+      "source": "procedural",
+      "file": "_build/procedural/rope-knot.glb",
+      "title": "rope-knot",
+      "author": "Memory Palace project (built by script art/scripts/procedural_models.py)",
+      "licence": "MIT (this repository)"
+    },
+    "sword": {
+      "source": "polypizza",
+      "file": "_downloads/polypizza/sword__9lLmH8Et4K.glb",
+      "title": "Sword",
+      "author": "Quaternius",
+      "licence": "CC0 1.0",
+      "page": "https://poly.pizza/m/9lLmH8Et4K",
+      "download": "https://static.poly.pizza/65837148-8c3c-42d5-9ce7-c55f9295cc7e.glb",
+      "sourceTris": 872,
+      "verified": "2026-12-17: licence read from the Poly Pizza model page (\"Public Domain (CC0)\", Licence CC0 1.0)"
+    },
+    "shield": {
+      "source": "polypizza",
+      "file": "_downloads/polypizza/shield__lWajrVXcnA.glb",
+      "title": "Shield Round",
+      "author": "Quaternius",
+      "licence": "CC0 1.0",
+      "page": "https://poly.pizza/m/lWajrVXcnA",
+      "download": "https://static.poly.pizza/f0c77485-abcd-47ed-8fab-5b5130a25f85.glb",
+      "sourceTris": 1056,
+      "verified": "2026-12-17: licence read from the Poly Pizza model page (\"Public Domain (CC0)\", Licence CC0 1.0)"
+    },
+    "cannon": {
+      "source": "polypizza",
+      "file": "_downloads/polypizza/cannon__qIAvoaawib.glb",
+      "title": "Cannon",
+      "author": "Quaternius",
+      "licence": "CC0 1.0",
+      "page": "https://poly.pizza/m/qIAvoaawib",
+      "download": "https://static.poly.pizza/8054a1bd-2117-41cf-be71-31b6cb2d2ef2.glb",
+      "sourceTris": 1508,
+      "verified": "2026-12-17: licence read from the Poly Pizza model page (\"Public Domain (CC0)\", Licence CC0 1.0)"
+    },
+    "ship": {
+      "source": "polypizza",
+      "file": "_downloads/polypizza/ship__SPxFN3Oazd.glb",
+      "title": "Ship",
+      "author": "Kenney",
+      "licence": "CC0 1.0",
+      "page": "https://poly.pizza/m/SPxFN3Oazd",
+      "download": "https://static.poly.pizza/73ef583c-23c3-4324-8c8f-83eddf84bfee.glb",
+      "sourceTris": 2889,
+      "verified": "2026-12-17: licence read from the Poly Pizza model page (\"Public Domain (CC0)\", Licence CC0 1.0)"
+    },
+    "factory": {
+      "source": "procedural",
+      "file": "_build/procedural/factory.glb",
+      "title": "factory",
+      "author": "Memory Palace project (built by script art/scripts/procedural_models.py)",
+      "licence": "MIT (this repository)"
+    },
+    "flag": {
+      "source": "polypizza",
+      "file": "_downloads/polypizza/flag__FuOkF3WBrx.glb",
+      "title": "Flag",
+      "author": "Quaternius",
+      "licence": "CC0 1.0",
+      "page": "https://poly.pizza/m/FuOkF3WBrx",
+      "download": "https://static.poly.pizza/4cd7e950-9c30-4005-8a7d-81b4d555715e.glb",
+      "sourceTris": 216,
+      "verified": "2026-12-17: licence read from the Poly Pizza model page (\"Public Domain (CC0)\", Licence CC0 1.0)"
+    },
+    "globe": {
+      "source": "polypizza",
+      "file": "_downloads/polypizza/globe__Y4Dof9b2p5.glb",
+      "title": "Globe",
+      "author": "CreativeTrio",
+      "licence": "CC0 1.0",
+      "page": "https://poly.pizza/m/Y4Dof9b2p5",
+      "download": "https://static.poly.pizza/002557d4-03f3-4201-a86c-f66e0af82182.glb",
+      "sourceTris": 478,
+      "verified": "2026-12-17: licence read from the Poly Pizza model page (\"Public Domain (CC0)\", Licence CC0 1.0)"
+    },
+    "map": {
+      "source": "polypizza",
+      "file": "_downloads/polypizza/map__IrjGNYRB3f.glb",
+      "title": "Parchment",
+      "author": "Quaternius",
+      "licence": "CC0 1.0",
+      "page": "https://poly.pizza/m/IrjGNYRB3f",
+      "download": "https://static.poly.pizza/9fc51588-8949-44f4-be2d-5e2f4a947b93.glb",
+      "sourceTris": 592,
+      "verified": "2026-12-17: licence read from the Poly Pizza model page (\"Public Domain (CC0)\", Licence CC0 1.0)"
+    },
+    "scroll": {
+      "source": "polypizza",
+      "file": "_downloads/polypizza/scroll__MWGB9nxMIc.glb",
+      "title": "Scroll",
+      "author": "Quaternius",
+      "licence": "CC0 1.0",
+      "page": "https://poly.pizza/m/MWGB9nxMIc",
+      "download": "https://static.poly.pizza/9d78fc6e-9f9d-4abb-b165-9c3019ae4dc5.glb",
+      "sourceTris": 956,
+      "verified": "2026-12-17: licence read from the Poly Pizza model page (\"Public Domain (CC0)\", Licence CC0 1.0)"
+    },
+    "book": {
+      "source": "polypizza",
+      "file": "_downloads/polypizza/book__LC0w7VI75u.glb",
+      "title": "Book",
+      "author": "Quaternius",
+      "licence": "CC0 1.0",
+      "page": "https://poly.pizza/m/LC0w7VI75u",
+      "download": "https://static.poly.pizza/22289cc7-5558-4c18-a927-014c5c1c7d63.glb",
+      "sourceTris": 332,
+      "verified": "2026-12-17: licence read from the Poly Pizza model page (\"Public Domain (CC0)\", Licence CC0 1.0)"
+    },
+    "quill": {
+      "source": "polypizza",
+      "file": "_downloads/polypizza/quill__mvIEvKJnmZ.glb",
+      "title": "Ink pen",
+      "author": "scaranto",
+      "licence": "CC0 1.0",
+      "page": "https://poly.pizza/m/mvIEvKJnmZ",
+      "download": "https://static.poly.pizza/9d308f09-46aa-4c09-9e1c-75b13085b5fb.glb",
+      "sourceTris": 180,
+      "verified": "2026-12-17: licence read from the Poly Pizza model page (\"Public Domain (CC0)\", Licence CC0 1.0)"
+    },
+    "pistol": {
+      "source": "polypizza",
+      "file": "_downloads/polypizza/pistol__E7IaG9TptR.glb",
+      "title": "Revolver",
+      "author": "Quaternius",
+      "licence": "CC0 1.0",
+      "page": "https://poly.pizza/m/E7IaG9TptR",
+      "download": "https://static.poly.pizza/27246319-d573-413d-821a-ad9244bcdb6e.glb",
+      "sourceTris": 1046,
+      "verified": "2026-12-17: licence read from the Poly Pizza model page (\"Public Domain (CC0)\", Licence CC0 1.0)"
+    },
+    "powder-keg": {
+      "source": "polypizza",
+      "file": "_downloads/polypizza/powder-keg__ONdghDBByN.glb",
+      "title": "Barrel",
+      "author": "Quaternius",
+      "licence": "CC0 1.0",
+      "page": "https://poly.pizza/m/ONdghDBByN",
+      "download": "https://static.poly.pizza/6d3e8847-bda4-4d6c-8004-7b03cf848b13.glb",
+      "sourceTris": 1384,
+      "verified": "2026-12-17: licence read from the Poly Pizza model page (\"Public Domain (CC0)\", Licence CC0 1.0)"
+    },
+    "domino-row": {
+      "source": "procedural",
+      "file": "_build/procedural/domino-row.glb",
+      "title": "domino-row",
+      "author": "Memory Palace project (built by script art/scripts/procedural_models.py)",
+      "licence": "MIT (this repository)"
+    },
+    "chain": {
+      "source": "procedural",
+      "file": "_build/procedural/chain.glb",
+      "title": "chain",
+      "author": "Memory Palace project (built by script art/scripts/procedural_models.py)",
+      "licence": "MIT (this repository)"
+    },
+    "scales": {
+      "source": "procedural",
+      "file": "_build/procedural/scales.glb",
+      "title": "scales",
+      "author": "Memory Palace project (built by script art/scripts/procedural_models.py)",
+      "licence": "MIT (this repository)"
+    },
+    "hourglass": {
+      "source": "procedural",
+      "file": "_build/procedural/hourglass.glb",
+      "title": "hourglass",
+      "author": "Memory Palace project (built by script art/scripts/procedural_models.py)",
+      "licence": "MIT (this repository)"
+    },
+    "clock": {
+      "source": "polypizza",
+      "file": "_downloads/polypizza/clock__y5f363OS9C.glb",
+      "title": "Alarm Clock",
+      "author": "CreativeTrio",
+      "licence": "CC0 1.0",
+      "page": "https://poly.pizza/m/y5f363OS9C",
+      "download": "https://static.poly.pizza/d86c60be-ae6e-4757-9c9c-0531796c24c2.glb",
+      "sourceTris": 458,
+      "verified": "2026-12-17: licence read from the Poly Pizza model page (\"Public Domain (CC0)\", Licence CC0 1.0)"
+    },
+    "key": {
+      "source": "polypizza",
+      "file": "_downloads/polypizza/key__bg6e1lfNsO.glb",
+      "title": "Key",
+      "author": "Quaternius",
+      "licence": "CC0 1.0",
+      "page": "https://poly.pizza/m/bg6e1lfNsO",
+      "download": "https://static.poly.pizza/19808918-338e-462a-8c9e-f203ce81b3c3.glb",
+      "sourceTris": 688,
+      "verified": "2026-12-17: licence read from the Poly Pizza model page (\"Public Domain (CC0)\", Licence CC0 1.0)"
+    },
+    "lock": {
+      "source": "polypizza",
+      "file": "_downloads/polypizza/lock__2ZSHgKVr3F.glb",
+      "title": "Padlock",
+      "author": "Quaternius",
+      "licence": "CC0 1.0",
+      "page": "https://poly.pizza/m/2ZSHgKVr3F",
+      "download": "https://static.poly.pizza/492d2859-724c-42a4-86a2-5502214de10c.glb",
+      "sourceTris": 584,
+      "verified": "2026-12-17: licence read from the Poly Pizza model page (\"Public Domain (CC0)\", Licence CC0 1.0)"
+    },
+    "lightbulb": {
+      "source": "procedural",
+      "file": "_build/procedural/lightbulb.glb",
+      "title": "lightbulb",
+      "author": "Memory Palace project (built by script art/scripts/procedural_models.py)",
+      "licence": "MIT (this repository)"
+    },
+    "gear": {
+      "source": "polypizza",
+      "file": "_downloads/polypizza/gear__1tgrqxAQia.glb",
+      "title": "Collectible Gear",
+      "author": "Quaternius",
+      "licence": "CC0 1.0",
+      "page": "https://poly.pizza/m/1tgrqxAQia",
+      "download": "https://static.poly.pizza/35b7626f-c4ff-4532-8720-679ccd105861.glb",
+      "sourceTris": 440,
+      "verified": "2026-12-17: licence read from the Poly Pizza model page (\"Public Domain (CC0)\", Licence CC0 1.0)"
+    },
+    "magnet": {
+      "source": "procedural",
+      "file": "_build/procedural/magnet.glb",
+      "title": "magnet",
+      "author": "Memory Palace project (built by script art/scripts/procedural_models.py)",
+      "licence": "MIT (this repository)"
+    },
+    "atom": {
+      "source": "procedural",
+      "file": "_build/procedural/atom.glb",
+      "title": "atom",
+      "author": "Memory Palace project (built by script art/scripts/procedural_models.py)",
+      "licence": "MIT (this repository)"
+    },
+    "dna": {
+      "source": "procedural",
+      "file": "_build/procedural/dna.glb",
+      "title": "dna",
+      "author": "Memory Palace project (built by script art/scripts/procedural_models.py)",
+      "licence": "MIT (this repository)"
+    },
+    "flask": {
+      "source": "polypizza",
+      "file": "_downloads/polypizza/flask__WJxYta4Z96.glb",
+      "title": "Potion Bottle",
+      "author": "Quaternius",
+      "licence": "CC0 1.0",
+      "page": "https://poly.pizza/m/WJxYta4Z96",
+      "download": "https://static.poly.pizza/7cee3dd7-29f1-4ec7-b57b-cecc748860f7.glb",
+      "sourceTris": 1328,
+      "verified": "2026-12-17: licence read from the Poly Pizza model page (\"Public Domain (CC0)\", Licence CC0 1.0)"
+    },
+    "microscope": {
+      "source": "procedural",
+      "file": "_build/procedural/microscope.glb",
+      "title": "microscope",
+      "author": "Memory Palace project (built by script art/scripts/procedural_models.py)",
+      "licence": "MIT (this repository)"
+    },
+    "telescope": {
+      "source": "polypizza",
+      "file": "_downloads/polypizza/telescope__RjyTCQvA8b.glb",
+      "title": "Telescope",
+      "author": "CreativeTrio",
+      "licence": "CC0 1.0",
+      "page": "https://poly.pizza/m/RjyTCQvA8b",
+      "download": "https://static.poly.pizza/2c0070d8-e239-4a8f-939f-be5b2007ce93.glb",
+      "sourceTris": 734,
+      "verified": "2026-12-17: licence read from the Poly Pizza model page (\"Public Domain (CC0)\", Licence CC0 1.0)"
+    },
+    "planet": {
+      "source": "polypizza",
+      "file": "_downloads/polypizza/planet__9g1aIbfR9Y.glb",
+      "title": "Planet",
+      "author": "Quaternius",
+      "licence": "CC0 1.0",
+      "page": "https://poly.pizza/m/9g1aIbfR9Y",
+      "download": "https://static.poly.pizza/649106b2-c7a3-4e05-8034-1a60e1d124df.glb",
+      "sourceTris": 2010,
+      "verified": "2026-12-17: licence read from the Poly Pizza model page (\"Public Domain (CC0)\", Licence CC0 1.0)"
+    },
+    "sun": {
+      "source": "procedural",
+      "file": "_build/procedural/sun.glb",
+      "title": "sun",
+      "author": "Memory Palace project (built by script art/scripts/procedural_models.py)",
+      "licence": "MIT (this repository)"
+    },
+    "tree": {
+      "source": "polypizza",
+      "file": "_downloads/polypizza/tree__GJ3Bm5FDE4.glb",
+      "title": "Potted Plant",
+      "author": "CreativeTrio",
+      "licence": "CC0 1.0",
+      "page": "https://poly.pizza/m/GJ3Bm5FDE4",
+      "download": "https://static.poly.pizza/05ba8d9a-adb7-403d-a60c-e2f685bdc250.glb",
+      "sourceTris": 390,
+      "verified": "2026-12-17: licence read from the Poly Pizza model page (\"Public Domain (CC0)\", Licence CC0 1.0)"
+    },
+    "seed": {
+      "source": "polypizza",
+      "file": "_downloads/polypizza/seed__MZdeiQApSb.glb",
+      "title": "Small Plant",
+      "author": "Quaternius",
+      "licence": "CC0 1.0",
+      "page": "https://poly.pizza/m/MZdeiQApSb",
+      "download": "https://static.poly.pizza/ab53ddde-9e04-42ec-ae37-08ec9425af9f.glb",
+      "sourceTris": 464,
+      "verified": "2026-12-17: licence read from the Poly Pizza model page (\"Public Domain (CC0)\", Licence CC0 1.0)"
+    },
+    "heart": {
+      "source": "polypizza",
+      "file": "_downloads/polypizza/heart__1yCRUwFnwX.glb",
+      "title": "Heart",
+      "author": "Quaternius",
+      "licence": "CC0 1.0",
+      "page": "https://poly.pizza/m/1yCRUwFnwX",
+      "download": "https://static.poly.pizza/a53d4e74-46dd-43d3-9815-82cef1fa8ccc.glb",
+      "sourceTris": 160,
+      "verified": "2026-12-17: licence read from the Poly Pizza model page (\"Public Domain (CC0)\", Licence CC0 1.0)"
+    },
+    "brain": {
+      "source": "procedural",
+      "file": "_build/procedural/brain.glb",
+      "title": "brain",
+      "author": "Memory Palace project (built by script art/scripts/procedural_models.py)",
+      "licence": "MIT (this repository)"
+    },
+    "coin-stack": {
+      "source": "polypizza",
+      "file": "_downloads/polypizza/coin-stack__VaGFKE0n0F.glb",
+      "title": "Coins",
+      "author": "Quaternius",
+      "licence": "CC0 1.0",
+      "page": "https://poly.pizza/m/VaGFKE0n0F",
+      "download": "https://static.poly.pizza/81b2bb3a-c7ba-408c-bc55-f8689f6e9e91.glb",
+      "sourceTris": 2024,
+      "verified": "2026-12-17: licence read from the Poly Pizza model page (\"Public Domain (CC0)\", Licence CC0 1.0)"
+    },
+    "money-bag": {
+      "source": "polypizza",
+      "file": "_downloads/polypizza/money-bag__vFFblhnHtb.glb",
+      "title": "Gold Bag",
+      "author": "Quaternius",
+      "licence": "CC0 1.0",
+      "page": "https://poly.pizza/m/vFFblhnHtb",
+      "download": "https://static.poly.pizza/2ccec256-4c6e-4179-8668-3c72721ddeb9.glb",
+      "sourceTris": 3954,
+      "verified": "2026-12-17: licence read from the Poly Pizza model page (\"Public Domain (CC0)\", Licence CC0 1.0)"
+    },
+    "bridge": {
+      "source": "polypizza",
+      "file": "_downloads/polypizza/bridge__j4KsIuJYnq.glb",
+      "title": "Small Bridge",
+      "author": "Quaternius",
+      "licence": "CC0 1.0",
+      "page": "https://poly.pizza/m/j4KsIuJYnq",
+      "download": "https://static.poly.pizza/e36966b4-e13e-46e8-aa2c-f9b643536d46.glb",
+      "sourceTris": 2880,
+      "verified": "2026-12-17: licence read from the Poly Pizza model page (\"Public Domain (CC0)\", Licence CC0 1.0)"
+    },
+    "wall": {
+      "source": "polypizza",
+      "file": "_downloads/polypizza/wall__c4sn88pFjP.glb",
+      "title": "Cube Bricks",
+      "author": "Quaternius",
+      "licence": "CC0 1.0",
+      "page": "https://poly.pizza/m/c4sn88pFjP",
+      "download": "https://static.poly.pizza/88196cab-1605-439a-b8ef-d94c377eae7a.glb",
+      "sourceTris": 1456,
+      "verified": "2026-12-17: licence read from the Poly Pizza model page (\"Public Domain (CC0)\", Licence CC0 1.0)"
+    },
+    "ladder": {
+      "source": "polypizza",
+      "file": "_downloads/polypizza/ladder__h2xOIRr1OP.glb",
+      "title": "Ladder",
+      "author": "Quaternius",
+      "licence": "CC0 1.0",
+      "page": "https://poly.pizza/m/h2xOIRr1OP",
+      "download": "https://static.poly.pizza/bcd263fd-5a87-4e72-bd04-b64ea1f8cb87.glb",
+      "sourceTris": 356,
+      "verified": "2026-12-17: licence read from the Poly Pizza model page (\"Public Domain (CC0)\", Licence CC0 1.0)"
+    },
+    "trophy": {
+      "source": "polypizza",
+      "file": "_downloads/polypizza/trophy__fLy8KmmD1t.glb",
+      "title": "Trophy",
+      "author": "CreativeTrio",
+      "licence": "CC0 1.0",
+      "page": "https://poly.pizza/m/fLy8KmmD1t",
+      "download": "https://static.poly.pizza/b56b0827-c9f6-46e6-9a5d-160225686ee7.glb",
+      "sourceTris": 518,
+      "verified": "2026-12-17: licence read from the Poly Pizza model page (\"Public Domain (CC0)\", Licence CC0 1.0)"
+    },
+    "megaphone": {
+      "source": "procedural",
+      "file": "_build/procedural/megaphone.glb",
+      "title": "megaphone",
+      "author": "Memory Palace project (built by script art/scripts/procedural_models.py)",
+      "licence": "MIT (this repository)"
+    },
+    "newspaper": {
+      "source": "procedural",
+      "file": "_build/procedural/newspaper.glb",
+      "title": "newspaper",
+      "author": "Memory Palace project (built by script art/scripts/procedural_models.py)",
+      "licence": "MIT (this repository)"
+    },
+    "train": {
+      "source": "polypizza",
+      "file": "_downloads/polypizza/train__WY84FHug9s.glb",
+      "title": "Locomotive Front",
+      "author": "Quaternius",
+      "licence": "CC0 1.0",
+      "page": "https://poly.pizza/m/WY84FHug9s",
+      "download": "https://static.poly.pizza/83605753-0012-4887-a821-b2988c0c45a4.glb",
+      "sourceTris": 15614,
+      "verified": "2026-12-17: licence read from the Poly Pizza model page (\"Public Domain (CC0)\", Licence CC0 1.0)"
+    }
+  }
+}

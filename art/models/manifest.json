@@ -1,0 +1,681 @@
+{
+  "note": "Cleaned library models. Longest side 1.0, pivot at bottom centre, +Y up, front +Z. Triangles counted after cleaning. Sources and licences: art/CREDITS.md.",
+  "maxTriangles": 5000,
+  "maxTexture": 1024,
+  "missing": [
+    "bear",
+    "eagle",
+    "lion"
+  ],
+  "objects": {
+    "crown": {
+      "file": "crown.glb",
+      "triangles": 840,
+      "sourceTriangles": 840,
+      "size": [
+        1.0,
+        0.66,
+        1.0
+      ],
+      "materials": 2,
+      "textures": [],
+      "source": "polypizza"
+    },
+    "rope-knot": {
+      "file": "rope-knot.glb",
+      "triangles": 3600,
+      "sourceTriangles": 3600,
+      "size": [
+        1.0,
+        0.935,
+        0.493
+      ],
+      "materials": 1,
+      "textures": [],
+      "source": "procedural"
+    },
+    "sword": {
+      "file": "sword.glb",
+      "triangles": 872,
+      "sourceTriangles": 872,
+      "size": [
+        0.232,
+        1.0,
+        0.053
+      ],
+      "materials": 5,
+      "textures": [],
+      "source": "polypizza"
+    },
+    "shield": {
+      "file": "shield.glb",
+      "triangles": 1056,
+      "sourceTriangles": 1056,
+      "size": [
+        1.0,
+        1.0,
+        0.302
+      ],
+      "materials": 4,
+      "textures": [],
+      "source": "polypizza"
+    },
+    "cannon": {
+      "file": "cannon.glb",
+      "triangles": 1708,
+      "sourceTriangles": 1708,
+      "size": [
+        0.919,
+        1.0,
+        0.904
+      ],
+      "materials": 5,
+      "textures": [],
+      "source": "polypizza"
+    },
+    "ship": {
+      "file": "ship.glb",
+      "triangles": 4850,
+      "sourceTriangles": 9498,
+      "size": [
+        1.0,
+        0.813,
+        0.354
+      ],
+      "materials": 6,
+      "textures": [],
+      "source": "polypizza",
+      "decimated": "planar+collapse"
+    },
+    "factory": {
+      "file": "factory.glb",
+      "triangles": 736,
+      "sourceTriangles": 736,
+      "size": [
+        0.88,
+        1.0,
+        0.431
+      ],
+      "materials": 6,
+      "textures": [],
+      "source": "procedural",
+      "materialNotes": [
+        "Window roughness 0.20->0.25"
+      ]
+    },
+    "flag": {
+      "file": "flag.glb",
+      "triangles": 216,
+      "sourceTriangles": 216,
+      "size": [
+        0.505,
+        1.0,
+        0.068
+      ],
+      "materials": 2,
+      "textures": [],
+      "source": "polypizza"
+    },
+    "globe": {
+      "file": "globe.glb",
+      "triangles": 478,
+      "sourceTriangles": 478,
+      "size": [
+        0.706,
+        1.0,
+        0.611
+      ],
+      "materials": 1,
+      "textures": [
+        {
+          "name": "House_Props_Diffuse.png",
+          "width": 128,
+          "height": 128
+        }
+      ],
+      "source": "polypizza"
+    },
+    "map": {
+      "file": "map.glb",
+      "triangles": 592,
+      "sourceTriangles": 592,
+      "size": [
+        1.0,
+        0.976,
+        0.411
+      ],
+      "materials": 1,
+      "textures": [],
+      "source": "polypizza"
+    },
+    "scroll": {
+      "file": "scroll.glb",
+      "triangles": 956,
+      "sourceTriangles": 956,
+      "size": [
+        1.0,
+        0.161,
+        0.17
+      ],
+      "materials": 2,
+      "textures": [],
+      "source": "polypizza"
+    },
+    "book": {
+      "file": "book.glb",
+      "triangles": 332,
+      "sourceTriangles": 332,
+      "size": [
+        0.747,
+        1.0,
+        0.232
+      ],
+      "materials": 3,
+      "textures": [],
+      "source": "polypizza"
+    },
+    "quill": {
+      "file": "quill.glb",
+      "triangles": 180,
+      "sourceTriangles": 180,
+      "size": [
+        0.291,
+        1.0,
+        0.155
+      ],
+      "materials": 5,
+      "textures": [],
+      "source": "polypizza"
+    },
+    "pistol": {
+      "file": "pistol.glb",
+      "triangles": 1046,
+      "sourceTriangles": 1046,
+      "size": [
+        1.0,
+        0.449,
+        0.149
+      ],
+      "materials": 3,
+      "textures": [],
+      "source": "polypizza"
+    },
+    "powder-keg": {
+      "file": "powder-keg.glb",
+      "triangles": 1900,
+      "sourceTriangles": 1384,
+      "size": [
+        0.707,
+        1.0,
+        0.651
+      ],
+      "materials": 6,
+      "textures": [],
+      "source": "polypizza"
+    },
+    "domino-row": {
+      "file": "domino-row.glb",
+      "triangles": 1596,
+      "sourceTriangles": 1596,
+      "size": [
+        1.0,
+        0.307,
+        0.764
+      ],
+      "materials": 2,
+      "textures": [],
+      "source": "procedural"
+    },
+    "chain": {
+      "file": "chain.glb",
+      "triangles": 1920,
+      "sourceTriangles": 1920,
+      "size": [
+        1.0,
+        0.221,
+        0.221
+      ],
+      "materials": 1,
+      "textures": [],
+      "source": "procedural",
+      "materialNotes": [
+        "Iron metallic 0.60->0.6"
+      ]
+    },
+    "scales": {
+      "file": "scales.glb",
+      "triangles": 944,
+      "sourceTriangles": 944,
+      "size": [
+        1.0,
+        0.816,
+        0.386
+      ],
+      "materials": 2,
+      "textures": [],
+      "source": "procedural",
+      "materialNotes": [
+        "Brass metallic 0.60->0.6"
+      ]
+    },
+    "hourglass": {
+      "file": "hourglass.glb",
+      "triangles": 796,
+      "sourceTriangles": 796,
+      "size": [
+        0.677,
+        1.0,
+        0.677
+      ],
+      "materials": 3,
+      "textures": [],
+      "source": "procedural",
+      "materialNotes": [
+        "HourGlass roughness 0.10->0.25"
+      ]
+    },
+    "clock": {
+      "file": "clock.glb",
+      "triangles": 458,
+      "sourceTriangles": 458,
+      "size": [
+        0.647,
+        1.0,
+        0.33
+      ],
+      "materials": 1,
+      "textures": [
+        {
+          "name": "House_Props_Diffuse.png",
+          "width": 128,
+          "height": 128
+        }
+      ],
+      "source": "polypizza"
+    },
+    "key": {
+      "file": "key.glb",
+      "triangles": 688,
+      "sourceTriangles": 688,
+      "size": [
+        0.423,
+        1.0,
+        0.093
+      ],
+      "materials": 1,
+      "textures": [],
+      "source": "polypizza"
+    },
+    "lock": {
+      "file": "lock.glb",
+      "triangles": 584,
+      "sourceTriangles": 584,
+      "size": [
+        0.635,
+        1.0,
+        0.322
+      ],
+      "materials": 2,
+      "textures": [],
+      "source": "polypizza"
+    },
+    "lightbulb": {
+      "file": "lightbulb.glb",
+      "triangles": 1440,
+      "sourceTriangles": 1440,
+      "size": [
+        0.627,
+        1.0,
+        0.627
+      ],
+      "materials": 3,
+      "textures": [],
+      "source": "procedural",
+      "materialNotes": [
+        "BulbBase metallic 0.60->0.6",
+        "BulbGlass roughness 0.15->0.25"
+      ]
+    },
+    "gear": {
+      "file": "gear.glb",
+      "triangles": 440,
+      "sourceTriangles": 440,
+      "size": [
+        0.885,
+        1.0,
+        0.802
+      ],
+      "materials": 1,
+      "textures": [],
+      "source": "polypizza"
+    },
+    "magnet": {
+      "file": "magnet.glb",
+      "triangles": 236,
+      "sourceTriangles": 236,
+      "size": [
+        0.924,
+        1.0,
+        0.512
+      ],
+      "materials": 2,
+      "textures": [],
+      "source": "procedural",
+      "materialNotes": [
+        "MagnetTip metallic 0.60->0.6"
+      ]
+    },
+    "atom": {
+      "file": "atom.glb",
+      "triangles": 2768,
+      "sourceTriangles": 2768,
+      "size": [
+        1.0,
+        0.431,
+        0.872
+      ],
+      "materials": 4,
+      "textures": [],
+      "source": "procedural"
+    },
+    "dna": {
+      "file": "dna.glb",
+      "triangles": 4416,
+      "sourceTriangles": 4416,
+      "size": [
+        0.443,
+        1.0,
+        0.443
+      ],
+      "materials": 6,
+      "textures": [],
+      "source": "procedural"
+    },
+    "flask": {
+      "file": "flask.glb",
+      "triangles": 1328,
+      "sourceTriangles": 1328,
+      "size": [
+        0.694,
+        1.0,
+        0.694
+      ],
+      "materials": 2,
+      "textures": [],
+      "source": "polypizza"
+    },
+    "microscope": {
+      "file": "microscope.glb",
+      "triangles": 612,
+      "sourceTriangles": 612,
+      "size": [
+        0.666,
+        1.0,
+        0.579
+      ],
+      "materials": 3,
+      "textures": [],
+      "source": "procedural",
+      "materialNotes": [
+        "ScopeMetal metallic 0.60->0.6"
+      ]
+    },
+    "telescope": {
+      "file": "telescope.glb",
+      "triangles": 734,
+      "sourceTriangles": 734,
+      "size": [
+        0.542,
+        1.0,
+        0.628
+      ],
+      "materials": 1,
+      "textures": [
+        {
+          "name": "House_Props_Diffuse.png",
+          "width": 128,
+          "height": 128
+        }
+      ],
+      "source": "polypizza"
+    },
+    "planet": {
+      "file": "planet.glb",
+      "triangles": 2010,
+      "sourceTriangles": 2010,
+      "size": [
+        1.0,
+        0.596,
+        0.927
+      ],
+      "materials": 1,
+      "textures": [
+        {
+          "name": "Atlas.png",
+          "width": 512,
+          "height": 512
+        }
+      ],
+      "source": "polypizza"
+    },
+    "sun": {
+      "file": "sun.glb",
+      "triangles": 768,
+      "sourceTriangles": 768,
+      "size": [
+        1.0,
+        0.977,
+        0.971
+      ],
+      "materials": 2,
+      "textures": [],
+      "source": "procedural"
+    },
+    "tree": {
+      "file": "tree.glb",
+      "triangles": 390,
+      "sourceTriangles": 390,
+      "size": [
+        1.0,
+        0.799,
+        0.786
+      ],
+      "materials": 1,
+      "textures": [
+        {
+          "name": "House_Props_Diffuse.png",
+          "width": 128,
+          "height": 128
+        }
+      ],
+      "source": "polypizza"
+    },
+    "seed": {
+      "file": "seed.glb",
+      "triangles": 1020,
+      "sourceTriangles": 464,
+      "size": [
+        0.997,
+        0.696,
+        1.0
+      ],
+      "materials": 3,
+      "textures": [],
+      "source": "polypizza"
+    },
+    "heart": {
+      "file": "heart.glb",
+      "triangles": 160,
+      "sourceTriangles": 160,
+      "size": [
+        1.0,
+        0.829,
+        0.59
+      ],
+      "materials": 1,
+      "textures": [],
+      "source": "polypizza"
+    },
+    "brain": {
+      "file": "brain.glb",
+      "triangles": 4849,
+      "sourceTriangles": 10604,
+      "size": [
+        1.0,
+        0.813,
+        0.909
+      ],
+      "materials": 2,
+      "textures": [],
+      "source": "procedural",
+      "decimated": "planar+collapse"
+    },
+    "coin-stack": {
+      "file": "coin-stack.glb",
+      "triangles": 2024,
+      "sourceTriangles": 2024,
+      "size": [
+        0.719,
+        0.541,
+        1.0
+      ],
+      "materials": 1,
+      "textures": [
+        {
+          "name": "Atlas_Pirate.png",
+          "width": 1024,
+          "height": 1024
+        }
+      ],
+      "source": "polypizza"
+    },
+    "money-bag": {
+      "file": "money-bag.glb",
+      "triangles": 3954,
+      "sourceTriangles": 3954,
+      "size": [
+        1.0,
+        0.924,
+        0.779
+      ],
+      "materials": 1,
+      "textures": [
+        {
+          "name": "Atlas_Pirate.png",
+          "width": 1024,
+          "height": 1024
+        }
+      ],
+      "source": "polypizza"
+    },
+    "bridge": {
+      "file": "bridge.glb",
+      "triangles": 2880,
+      "sourceTriangles": 2880,
+      "size": [
+        1.0,
+        0.377,
+        0.38
+      ],
+      "materials": 1,
+      "textures": [],
+      "source": "polypizza"
+    },
+    "wall": {
+      "file": "wall.glb",
+      "triangles": 1456,
+      "sourceTriangles": 1456,
+      "size": [
+        0.992,
+        0.984,
+        1.0
+      ],
+      "materials": 2,
+      "textures": [],
+      "source": "polypizza"
+    },
+    "ladder": {
+      "file": "ladder.glb",
+      "triangles": 356,
+      "sourceTriangles": 356,
+      "size": [
+        0.141,
+        1.0,
+        0.04
+      ],
+      "materials": 1,
+      "textures": [],
+      "source": "polypizza"
+    },
+    "trophy": {
+      "file": "trophy.glb",
+      "triangles": 518,
+      "sourceTriangles": 518,
+      "size": [
+        0.565,
+        1.0,
+        0.406
+      ],
+      "materials": 1,
+      "textures": [
+        {
+          "name": "House_Props_Diffuse.png",
+          "width": 128,
+          "height": 128
+        }
+      ],
+      "source": "polypizza"
+    },
+    "megaphone": {
+      "file": "megaphone.glb",
+      "triangles": 612,
+      "sourceTriangles": 612,
+      "size": [
+        1.0,
+        0.732,
+        0.763
+      ],
+      "materials": 3,
+      "textures": [],
+      "source": "procedural"
+    },
+    "newspaper": {
+      "file": "newspaper.glb",
+      "triangles": 52,
+      "sourceTriangles": 52,
+      "size": [
+        1.0,
+        0.788,
+        0.359
+      ],
+      "materials": 3,
+      "textures": [
+        {
+          "name": "news_back",
+          "width": 512,
+          "height": 512
+        },
+        {
+          "name": "news_front",
+          "width": 512,
+          "height": 512
+        }
+      ],
+      "source": "procedural"
+    },
+    "train": {
+      "file": "train.glb",
+      "triangles": 4850,
+      "sourceTriangles": 15614,
+      "size": [
+        1.0,
+        0.473,
+        0.719
+      ],
+      "materials": 2,
+      "textures": [],
+      "source": "polypizza",
+      "decimated": "planar+collapse"
+    }
+  }
+}
