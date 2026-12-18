@@ -126,7 +126,7 @@ namespace MemoryPalace.EditorTools
 
                 float recallW = recall.buttonSize.x + 2f * recall.margin;
                 float recallH = 3 * recall.buttonSize.y + 2 * recall.buttonGap + recall.headerHeight + 2f * recall.margin;
-                int topics = topic.director ? topic.director.topics.Count : 5;
+                int topics = (topic.director ? topic.director.topics.Count : 5) + (topic.mic ? 1 : 0); // + "Say a topic"
                 int rows = Mathf.CeilToInt(topics / 2f);
                 float topicW = 2 * topic.buttonSize.x + topic.buttonGap + 2f * topic.margin;
                 float topicH = rows * topic.buttonSize.y + (rows - 1) * topic.buttonGap + topic.headerHeight + 2f * topic.margin;

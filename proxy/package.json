@@ -12,7 +12,8 @@
     "typecheck": "wrangler types src/worker-configuration.d.ts > /dev/null && tsc --noEmit -p . && tsc --noEmit -p test",
     "test": "npm run check-sync && vitest run",
     "dev": "wrangler dev",
-    "deploy": "wrangler deploy"
+    "deploy": "wrangler deploy",
+    "narration": "node scripts/make-narration.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.22.0"

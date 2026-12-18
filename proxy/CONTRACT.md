@@ -141,15 +141,68 @@ allowed does, whether or not Claude then succeeds.
 - **Set the app's request timeout to at least 65 s** (today's direct mode uses 60 s), so the
   app hears the proxy's own error instead of timing out first.
 
+## `POST /speak` (narration)
+
+Turns one idea's narration into speech (Workers AI, `@cf/deepgram/aura-1`, voice from
+`TTS_SPEAKER`, default `athena`). The app sends `"<title>. <summary>"` when a station object is
+picked up; preset rooms use clips bundled in the APK instead (`npm run narration`).
+
+| Part | Value |
+|---|---|
+| Header `Content-Type` | `application/json` |
+| Header `Origin` | must not be sent |
+| Body | `{"text": "<text>"}`: exactly this one key, at most 4096 bytes |
+| Text rules | after trimming and collapsing whitespace: 1–360 characters, printable, at least one letter or digit |
+
+Success: `200`, `Content-Type: audio/mpeg`, the MP3 bytes. Headers `X-Voice-Model`,
+`X-RateLimit-Remaining`, `Cache-Control: no-store`.
+
+## `POST /listen` (spoken topic)
+
+Transcribes one short recording (Workers AI, `@cf/openai/whisper-large-v3-turbo`, English,
+VAD on). Claude never receives audio: the app sends the transcript to `/palace` as a topic.
+
+| Part | Value |
+|---|---|
+| Header `Content-Type` | `audio/wav` (`audio/x-wav`, `audio/wave` also accepted) |
+| Header `Origin` | must not be sent |
+| Body | a RIFF/WAVE file: 16-bit PCM, mono or stereo, 8–48 kHz, 0.3–15 s, at most 512 KiB (the app sends 16 kHz mono) |
+
+Success: `200`, `{"text": "the causes of World War One"}` (trimmed, at most 200 characters;
+`""` when nothing was understood). Headers `X-Voice-Model`, `X-RateLimit-Remaining`.
+
+### Voice errors
+
+Same JSON shape and app rule as `/palace` (any non-200: no audio / no transcript; the app keeps
+the text card or asks the learner to pick a topic).
+
+| Status | `code` | When | App text |
+|---|---|---|---|
+| 400 | `invalid_text` | `/speak` text fails the rules | "nothing to say" |
+| 400 | `invalid_audio` | `/listen` body is not 16-bit PCM WAV of 0.3–15 s | "couldn't use that recording" |
+| 400 | `invalid_request` | `/speak` body is not `{"text": "..."}` | (app bug) |
+| 403 | `origin_not_allowed` | An `Origin` header was sent | (app bug) |
+| 413 | `body_too_large` | `/speak` over 4096 bytes, `/listen` over 512 KiB | (app bug) |
+| 415 | `unsupported_media_type` | Wrong `Content-Type` | (app bug) |
+| 429 | `rate_limited` | This network's narrations (60/h) or spoken topics (20/h) are used up | "voice limit reached for now" |
+| 503 | `daily_cap_reached` | Everyone's narrations (30/day) or spoken topics (100/day) are used up, or Workers AI's free daily neurons are (Free plan) | "voice limit reached for today" |
+| 503 | `not_configured` | The Worker has no `AI` binding | "voice is not set up on the server" |
+| 502 | `upstream_error` | The model failed or returned nothing | "voice failed" |
+| 504 | `upstream_timeout` | The model took longer than 25 s | "voice timed out" |
+
+Voice requests have their own counters (they never use up rooms, and rooms never use up
+narrations). Refused 4xx requests and `not_configured` are not counted.
+
 ## `GET /health`
 
 Free (no Claude call, not counted). For setup checks:
 
 ```json
-{ "ok": true, "configured": true }
+{ "ok": true, "configured": true, "voice": true }
 ```
 
-`configured` says whether the API key secret is set; the key itself is never returned.
+`configured` says whether the API key secret is set (the key itself is never returned);
+`voice` whether the Workers AI binding exists.
 
 ## Limits (server settings, not part of the request)
 
@@ -160,6 +213,10 @@ Free (no Claude call, not counted). For setup checks:
 | Model | `claude-sonnet-5-5`, effort `low`, server-side fallback `"default"` | fixed in `src/claude.ts` |
 | Output cap | 8000 tokens | fixed in `src/claude.ts` |
 | Claude timeout | 55 s, no retries | fixed in `src/claude.ts` |
+| Narrations per network per rolling hour / per UTC day | 60 / 30 (`0` = narration off) | `SPEAK_PER_IP_PER_HOUR`, `SPEAK_DAILY_CAP` |
+| Spoken topics per network per rolling hour / per UTC day | 20 / 100 | `LISTEN_PER_IP_PER_HOUR`, `LISTEN_DAILY_CAP` |
+| Voice | `athena` (Aura-1) | `TTS_SPEAKER` |
+| Voice model timeout | 25 s | fixed in `src/speech.ts` |
 
 "Network" = one IPv4 address, or one IPv6 /64 prefix (taken from Cloudflare's
 `CF-Connecting-IP`, which clients can't forge). Addresses are stored only as hashes and

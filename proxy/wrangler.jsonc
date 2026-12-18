@@ -17,8 +17,22 @@
   // DAILY_CAP = "0" switches live rooms off: the app then builds offline rooms.
   "vars": {
     "PER_IP_PER_HOUR": "5",
-    "DAILY_CAP": "100"
+    "DAILY_CAP": "100",
+    // Voice (Workers AI): narrations (/speak, Aura-1, ~$0.0026 each) and spoken topics
+    // (/listen, Whisper, ~$0.0001 each). The daily caps keep a typical day inside the
+    // 10,000 free neurons; on the Free plan Cloudflare refuses (never bills) beyond that.
+    // SPEAK_DAILY_CAP = "0" switches narration audio off (the app shows text only).
+    "SPEAK_PER_IP_PER_HOUR": "60",
+    "SPEAK_DAILY_CAP": "30",
+    "LISTEN_PER_IP_PER_HOUR": "20",
+    "LISTEN_DAILY_CAP": "100",
+    // Aura-1 voice: angus, asteria, arcas, orion, orpheus, athena, luna, zeus, perseus,
+    // helios, hera or stella.
+    "TTS_SPEAKER": "athena"
   },
+
+  // Workers AI for /speak and /listen. No key: it runs on your Cloudflare account.
+  "ai": { "binding": "AI" },
 
   // One SQLite-backed Durable Object keeps exact counters (free plan supports SQLite DOs).
   "durable_objects": {

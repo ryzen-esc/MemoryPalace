@@ -8,6 +8,8 @@ export type ErrorCode =
   | "body_too_large"
   | "invalid_request"
   | "invalid_topic"
+  | "invalid_text"
+  | "invalid_audio"
   | "rate_limited"
   | "daily_cap_reached"
   | "not_configured"

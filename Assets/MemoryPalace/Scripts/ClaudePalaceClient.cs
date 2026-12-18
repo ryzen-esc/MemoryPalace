@@ -81,7 +81,7 @@ namespace MemoryPalace
         IEnumerator RequestViaProxy(string topic, Action<PalaceData> onPalace, Action<string> onError)
         {
             topic = (topic ?? "").Trim();
-            string url = config.proxyUrl.Trim().TrimEnd('/') + "/palace";
+            string url = config.ProxyUrl.TrimEnd('/') + "/palace";
             if (!url.StartsWith("https://", StringComparison.OrdinalIgnoreCase) &&
                 !url.StartsWith("http://", StringComparison.OrdinalIgnoreCase))
             { onError?.Invoke("proxy URL is not a web address"); yield break; }

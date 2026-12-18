@@ -24,6 +24,7 @@ namespace MemoryPalace
         // True after the current station was answered, until Advance().
         public bool CurrentAnswered { get; private set; }
 
+        public event Action Began;
         public event Action<PalaceStation> StationStarted;
         public event Action<PalaceStation, bool> StationAnswered;
         public event Action<int, int> Finished;
@@ -33,6 +34,7 @@ namespace MemoryPalace
             if (Total == 0) return;
             Score = Answered = 0;
             Running = true;
+            Began?.Invoke();
             foreach (var s in builder.Stations) { s.ResetVisual(); s.SetHighlight(false); s.SetHidden(true, animate: true); }
             CurrentIndex = -1;
             Advance();

@@ -140,10 +140,10 @@ describe("other routes", () => {
     const res = await setup().call(new Request("https://proxy.test/health"));
     expect(res.status).toBe(200);
     const text = await res.text();
-    expect(JSON.parse(text)).toEqual({ ok: true, configured: true });
+    expect(JSON.parse(text)).toMatchObject({ ok: true, configured: true });
     expect(text).not.toContain(FAKE_KEY);
-    const off = await setup({ env: { ANTHROPIC_API_KEY: "" } }).call(new Request("https://proxy.test/health"));
-    expect(await off.json()).toEqual({ ok: true, configured: false });
+    const off = await setup({ env: { ANTHROPIC_API_KEY: "", AI: undefined } }).call(new Request("https://proxy.test/health"));
+    expect(await off.json()).toEqual({ ok: true, configured: false, voice: false });
   });
 
   it("has no CORS: preflight and GET are refused without Access-Control headers", async () => {

@@ -63,6 +63,32 @@ export function limitsFromEnv(env: { PER_IP_PER_HOUR?: unknown; DAILY_CAP?: unkn
   };
 }
 
+/** What a request is counted as. Each bucket has its own limits. */
+export type Bucket = "palace" | "speak" | "listen";
+
+/**
+ * Narrations (Aura-1, about $0.0026 or 234 of the 10,000 free daily neurons each) and
+ * transcriptions (Whisper, under 12 neurons each). The defaults keep a typical day inside
+ * Workers AI's free daily allocation.
+ */
+export const DEFAULT_SPEAK_LIMITS: Limits = { perClientPerHour: 60, dailyCap: 30 };
+export const DEFAULT_LISTEN_LIMITS: Limits = { perClientPerHour: 20, dailyCap: 100 };
+
+export function speechLimitsFromEnv(env: {
+  SPEAK_PER_IP_PER_HOUR?: unknown; SPEAK_DAILY_CAP?: unknown; LISTEN_PER_IP_PER_HOUR?: unknown; LISTEN_DAILY_CAP?: unknown;
+}): { speak: Limits; listen: Limits } {
+  return {
+    speak: {
+      perClientPerHour: parseLimit(env.SPEAK_PER_IP_PER_HOUR, DEFAULT_SPEAK_LIMITS.perClientPerHour, 1, 1000),
+      dailyCap: parseLimit(env.SPEAK_DAILY_CAP, DEFAULT_SPEAK_LIMITS.dailyCap, 0, 100000),
+    },
+    listen: {
+      perClientPerHour: parseLimit(env.LISTEN_PER_IP_PER_HOUR, DEFAULT_LISTEN_LIMITS.perClientPerHour, 1, 1000),
+      dailyCap: parseLimit(env.LISTEN_DAILY_CAP, DEFAULT_LISTEN_LIMITS.dailyCap, 0, 100000),
+    },
+  };
+}
+
 /**
  * The key a client is counted under: its IPv4 address, or the /64 prefix of its IPv6
  * address (one home or phone usually gets a whole /64), hashed so no address is stored.
@@ -95,23 +121,29 @@ export class Limiter extends DurableObject<Env> {
     sql.exec("CREATE TABLE IF NOT EXISTS days (day TEXT PRIMARY KEY, count INTEGER NOT NULL)");
   }
 
-  /** Counts one request for `client` if both limits allow it. */
-  take(client: string, limits: Limits, nowMs: number = Date.now()): Decision {
+  /**
+   * Counts one request for `client` if both limits allow it. Each `bucket` (palace rooms,
+   * narrations, transcriptions) has its own hourly and daily counts; rows of other buckets
+   * are stored under "<bucket>:" / "|<bucket>" suffixed keys, palace rows under the plain ones.
+   */
+  take(client: string, limits: Limits, nowMs: number = Date.now(), bucket: Bucket = "palace"): Decision {
     const sql = this.ctx.storage.sql;
-    const day = utcDay(nowMs);
+    const today = utcDay(nowMs);
+    const clientKey = bucket === "palace" ? client : `${bucket}:${client}`;
+    const dayKey = bucket === "palace" ? today : `${today}|${bucket}`;
     sql.exec("DELETE FROM hits WHERE at <= ?", nowMs - HOUR_MS);
-    sql.exec("DELETE FROM days WHERE day <> ?", day);
+    sql.exec("DELETE FROM days WHERE substr(day, 1, 10) <> ?", today);
 
     const hits = sql
-      .exec<{ at: number }>("SELECT at FROM hits WHERE client = ? ORDER BY at", client)
+      .exec<{ at: number }>("SELECT at FROM hits WHERE client = ? ORDER BY at", clientKey)
       .toArray()
       .map((r) => r.at);
-    const dailyCount = sql.exec<{ count: number }>("SELECT count FROM days WHERE day = ?", day).toArray()[0]?.count ?? 0;
+    const dailyCount = sql.exec<{ count: number }>("SELECT count FROM days WHERE day = ?", dayKey).toArray()[0]?.count ?? 0;
 
     const decision = decide(hits, dailyCount, limits, nowMs);
     if (decision.ok) {
-      sql.exec("INSERT INTO hits (client, at) VALUES (?, ?)", client, nowMs);
-      sql.exec("INSERT INTO days (day, count) VALUES (?, 1) ON CONFLICT(day) DO UPDATE SET count = count + 1", day);
+      sql.exec("INSERT INTO hits (client, at) VALUES (?, ?)", clientKey, nowMs);
+      sql.exec("INSERT INTO days (day, count) VALUES (?, 1) ON CONFLICT(day) DO UPDATE SET count = count + 1", dayKey);
     }
     return decision;
   }

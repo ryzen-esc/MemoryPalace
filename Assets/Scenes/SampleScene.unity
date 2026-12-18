@@ -186,6 +186,7 @@ GameObject:
   - component: {fileID: 294295580}
   - component: {fileID: 294295579}
   - component: {fileID: 294295578}
+  - component: {fileID: 294295582}
   m_Layer: 0
   m_Name: Topic Panel
   m_TagString: Untagged
@@ -208,6 +209,9 @@ MonoBehaviour:
   director: {fileID: 294295579}
   material: {fileID: 2100000, guid: 78b0af3126a00495cb975fe94f68b2b0, type: 2}
   font: {fileID: 0}
+  mic: {fileID: 294295582}
+  voice: {fileID: 421423960}
+  narrator: {fileID: 421423959}
   buttonSize: {x: 0.2, y: 0.046}
   buttonGap: 0.008
   buttonDepth: 0.025
@@ -216,6 +220,7 @@ MonoBehaviour:
   margin: 0.018
   buttonFontSize: 0.18
   statusFontSize: 0.17
+  toggleSize: {x: 0.085, y: 0.03}
 --- !u!114 &294295579
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -242,6 +247,7 @@ MonoBehaviour:
     offlinePalace: {fileID: 4900000, guid: cb3bba24d5b3148f380a775ebcebe35a, type: 3}
   - label: Photosynthesis
     offlinePalace: {fileID: 4900000, guid: b46400c027f3c41eebbe7c9f19a0c05f, type: 3}
+  presetMatch: 0.6
 --- !u!114 &294295580
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -279,6 +285,23 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &294295582
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 294295577}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cbf7f37a67aed42e3bfb8a10533e16a2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MemoryPalace.MicCapture
+  maxSeconds: 8
+  waitForSpeechSeconds: 7
+  endSilenceSeconds: 1.1
+  speechLevel: 0.006
+  quietLevel: 0.003
 --- !u!1001 &312092343
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -531,6 +554,8 @@ GameObject:
   - component: {fileID: 421423958}
   - component: {fileID: 421423957}
   - component: {fileID: 421423956}
+  - component: {fileID: 421423960}
+  - component: {fileID: 421423959}
   m_Layer: 0
   m_Name: Memory Palace
   m_TagString: Untagged
@@ -601,6 +626,46 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &421423959
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 421423955}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 819781e72b90a41c4bfd81d8001146bc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MemoryPalace.Narrator
+  builder: {fileID: 421423957}
+  test: {fileID: 421423956}
+  voice: {fileID: 421423960}
+  cardMaterial: {fileID: 2100000, guid: 78b0af3126a00495cb975fe94f68b2b0, type: 2}
+  font: {fileID: 0}
+  cardWidth: 0.4
+  titleFontSize: 0.3
+  summaryFontSize: 0.2
+  padding: 0.018
+  holdAfterRelease: 4
+  readableDistance: 1
+  minCardDistance: 0.55
+  maxCardDistance: 0.8
+--- !u!114 &421423960
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 421423955}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fb7ce9b81ccf34f8d8da8b42c5ae6b76, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MemoryPalace.VoiceService
+  config: {fileID: 11400000, guid: 6194603a0204a428b9a48313a09c0793, type: 2}
+  speakTimeoutSeconds: 30
+  listenTimeoutSeconds: 30
 --- !u!1 &548318884
 GameObject:
   m_ObjectHideFlags: 0

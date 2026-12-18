@@ -92,7 +92,8 @@ license **MIT**; package id **com.ryzenesc.memorypalace**.
   -> GLB in `art/models/`, `art/CREDITS.md`; import via `com.plattar.unitygltf` into `ObjectLibrary`).
 - Phase 2: proxy in `proxy/` (POST /palace {topic}; per-IP + daily caps) and a proxy mode in
   `ClaudePalaceClient` (URL in config, no secrets in the APK).
-- Phase 3: voice spike (PICO on-device TTS/ASR? emulator mic?), then narration + spoken topic.
+- Phase 3: voice spike (PICO on-device TTS/ASR? emulator mic?), then narration + spoken topic. DONE 2026-12-17
+  (uncommitted; see Status "PHASE 3").
 - Phase 4: first-run flow, SFX, hover-colour fix, webcam hands, playtest.
 - Phase 5: README (build/run + judge script), GitHub release APK, <3 min demo video (real emulator footage),
   Devpost form.
@@ -298,9 +299,68 @@ license **MIT**; package id **com.ryzenesc.memorypalace**.
     changed); label outline is faint at a distance; hover colour can stick; the hand's ray can stay frozen
     after release (cosmetic); proxy never tested against a deployed Worker or with a real palace reply (user
     deploys per proxy/README.md, then sets the URL in PalaceService.asset).
-- Next: deploy the proxy and set its URL in `PalaceService.asset` (or first live room with a dev key); voice
-  topic input; webcam hands / how judges drive a hands-only app in the emulator; MSAA decision; perks portal;
-  optionally retry eye-hand once it's clear whether the emulator gives apps eye data (ask on PICO Discord).
+- PHASE 3 VOICE (2026-12-17, uncommitted, on top of 31dca0d; user decides on commit):
+  - Spike (`Builds/voice-probe-log.txt`, probe APK `Builds/VoiceProbe-20261217-202153.apk`; probe script deleted):
+    PICO emulator image (swan_oversea, Android 16/API 36) has NO TTS engine (`TextToSpeech` onInit = -1, 0
+    engines) and NO speech recognizer (`SpeechRecognizer.isRecognitionAvailable` and on-device = false, no
+    RECOGNIZE_SPEECH activity, no RecognitionService/TTS packages). PICO Platform `SpeechService` ASR is
+    "temporarily available only in Chinese mainland" (+ developer-platform app ID); PICO docs have no TTS.
+    Mic WORKS: AVD launched with `-allow-host-audio`; RECORD_AUDIO is a PICO VR system prompt (user allowed it
+    via an injected controller tap they approved); Unity `Microphone` records 16 kHz mono from the Mac mic.
+    `Microphone.devices` is empty before the permission. Real headset: untested.
+  - User decisions: voice through the existing proxy on Workers AI (no new account/key). TTS = Deepgram
+    **Aura-1** (MeloTTS is cheaper but Cloudflare marks it deprecated since 2026-11-20), ~$0.0026 (~234 neurons)
+    per narration; STT = Whisper large-v3-turbo, ~$0.00003 per spoken topic. 10,000 free neurons/day; Free
+    plan refuses beyond that (never bills). Preset rooms ship pre-made clips (one-time ~8,200 neurons).
+  - Proxy: `POST /speak {"text"}` -> audio/mpeg (voice `TTS_SPEAKER`, default athena), `POST /listen` (16-bit
+    PCM WAV, 0.3-15 s, <= 512 KiB) -> `{"text"}`; own limiter buckets (`speak` 60/h/IP + 30/day, `listen`
+    20/h/IP + 100/day; palace counts unchanged); `/health` adds `voice`. `src/speech.ts`, `test/speech.test.ts`,
+    `"ai": {"binding": "AI"}` in wrangler.jsonc, vitest `remoteBindings: false` (AI is remote-only: needs
+    login, costs neurons). 74 tests pass, typecheck clean. CONTRACT.md + README.md updated (step 8).
+    `npm run narration [-- --dry-run|--force]` (`scripts/make-narration.mjs`, wrangler `getPlatformProxy` remote
+    AI binding with the user's `wrangler login`, bypasses the proxy caps) writes
+    `Assets/MemoryPalace/Resources/Narration/<key>.mp3` for the 35 preset ideas. NOT RUN (needs the user's
+    Cloudflare login); the folder doesn't exist yet.
+  - Unity: `VoiceService` (on Memory Palace; config = PalaceService.asset; Speak -> temp file ->
+    UnityWebRequestMultimedia MPEG; Transcribe; `EncodeWav`), `Narrator` (on Memory Palace: hooks each station's
+    XRGrabInteractable select; card "N. Title" + summary placed just above the held object as seen, at 0.55-0.8 m
+    so it is always in front of the reading stand (0.95 m), constant apparent size; 2D AudioSource "in your
+    ear"; audio from bundled clip `Resources/Narration/<key>` -> clip fetched earlier this room -> proxy /speak
+    -> card only; stops on another grab, `RecallTest.Began` (new event), new room, mute; grabs during a test are
+    ignored; mute persisted in PlayerPrefs), `MicCapture` (on Topic Panel: permission on first press, looping
+    16 kHz capture, endpointing: sustained voice = 3 loud 100 ms windows in 0.5 s, stop after 1.1 s quiet or 8 s,
+    ignores the opening click, waits through dead air and restarts the mic after 1.5 s of digital silence).
+    `TopicPanel`: "Say a topic" = 6th grid cell (3 rows still, so the lectern fits; HallBuilder counts it),
+    red "Listening... (stop)" while recording, "Voice on/off" toggle top-right of the header.
+    `PalaceDirector.ChooseSpoken`: strips lead-ins ("teach me about..."), preset match by content words
+    (WW1/war I -> world war one; >= 60% of a preset's words -> open that preset at once, so the WWI demo is
+    instant and narrated offline), else live (proxy -> dev key), else/on failure the nearest preset with any
+    overlap, else "Live rooms need a connection". Narration text = "<title>. <summary>"; key = first 16 hex of
+    SHA-256(UTF-8 text), identical in C# and the script (checked: WWI #1 2ab5d4cb1f6b3453, #4 1355b2fe33dc0ee1).
+  - Dev override (never shipped): a file with just a URL wins over `proxyUrl`: device
+    `<persistentDataPath>/proxy_url.txt` (adb push), Editor `.secrets/proxy_url.txt`. HTTP to 127.0.0.1 works on
+    the emulator with insecureHttpOption NotAllowed (tested via `adb reverse tcp:8787 tcp:8787`).
+  - Verified (local stand-in server mimicking /speak (fixed MP3) + /listen (fixed transcript) + /palace 503):
+    0 compile errors/warnings; Editor Play mode: narration fetch + MP3 decode + play (33 s test clip), card,
+    stop on `RecallTest.Begin`, mute toggle (label Voice off/on, no audio while muted), bundled-clip path with no
+    proxy, spoken flow x3 (preset match -> WWI; "Russian Revolution" -> /palace 503 -> closest French Revolution;
+    "Quantum computing" -> message, room kept). Emulator, APK `Builds/MemoryPalace-20261217-205752.apk` (built
+    from the final code): synthetic-hand grab of the flag -> /speak in 0.6 s -> "Narration playing ... from proxy";
+    Test Server `audio_output_metrics_v1`: silent before (RMS 0), RMS ~0.002 / peak 0.02 during; card screenshot
+    `Builds/emu-narration-held.png`; no proxy: card only (`Builds/emu-narration-noproxy.png`), mic button says
+    spoken topics need a live connection. Mic: user spoke; 2.6 s WAV with speech reached /listen ->
+    "photosynthesis" -> Photosynthesis room (`Builds/emu-mic-result.png`, listening state `emu-mic-listening.png`).
+  - Emulator mic quirks: right after app start the mic can give a short loud burst then exact zeros for 7-13 s
+    (seen 3 times, but one fresh start worked at once); a later recording session works. The auto-restart on
+    dead air never triggered in testing: UNVERIFIED that it fixes the dead start. Speech was loud (5% clipped).
+  - NOT verified: real Aura-1 / Whisper output (no deployed Worker); Whisper accuracy; real narration clips
+    (script not run); MP3 bytes from Aura on Android (tested with a system MP3); real headset; the test voice
+    audio level is low (probe RMS 0.002). Synthetic-hand coordinates move a little between launches (re-aim
+    from a screenshot): "Say a topic" was (0.699, 0.525) once and (0.705, 0.556) after later relaunches, depth 0.95.
+- Next: deploy the proxy (README steps 4-7), set its URL in `PalaceService.asset`, run `npm run narration` (step 8)
+  and rebuild; then check real narration/transcripts; webcam hands / how judges drive a hands-only app in the
+  emulator; MSAA decision; perks portal; optionally retry eye-hand once it's clear whether the emulator gives
+  apps eye data (ask on PICO Discord).
 
 <!-- pico-cli:plugin-context:pico-unity-agentic-tools:start -->
 @./PICO-UNITY-AGENTIC-TOOLS.AGENTS.md

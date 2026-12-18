@@ -10,8 +10,8 @@ export const MAX_BODY_BYTES = 2048;
 // Letters, combining marks, digits, punctuation, symbols and plain spaces (any script).
 // Excludes control and format characters (zero-width, bidi overrides), private use,
 // unassigned code points and line/paragraph separators.
-const PRINTABLE = /^[\p{L}\p{M}\p{N}\p{P}\p{S}\p{Zs}]+$/u;
-const HAS_WORD = /[\p{L}\p{N}]/u;
+export const PRINTABLE = /^[\p{L}\p{M}\p{N}\p{P}\p{S}\p{Zs}]+$/u;
+export const HAS_WORD = /[\p{L}\p{N}]/u;
 
 export type TopicResult = { ok: true; topic: string } | Failure;
 
@@ -47,12 +47,12 @@ export function isJsonContentType(header: string | null): boolean {
   return (header ?? "").split(";")[0]!.trim().toLowerCase() === "application/json";
 }
 
-/** Reads the body as UTF-8, stopping as soon as it passes maxBytes. */
-export async function readBodyCapped(request: Request, maxBytes: number): Promise<{ ok: true; text: string } | Failure> {
+/** Reads the raw body, stopping as soon as it passes maxBytes. */
+export async function readBytesCapped(request: Request, maxBytes: number): Promise<{ ok: true; bytes: Uint8Array } | Failure> {
   const tooLarge = fail(413, "body_too_large", `body must be at most ${maxBytes} bytes`);
   const declared = request.headers.get("content-length");
   if (declared !== null && Number(declared) > maxBytes) return tooLarge;
-  if (!request.body) return { ok: true, text: "" };
+  if (!request.body) return { ok: true, bytes: new Uint8Array(0) };
   const reader = request.body.getReader();
   const chunks: Uint8Array[] = [];
   let total = 0;
@@ -72,8 +72,15 @@ export async function readBodyCapped(request: Request, maxBytes: number): Promis
     bytes.set(c, offset);
     offset += c.byteLength;
   }
+  return { ok: true, bytes };
+}
+
+/** Reads the body as UTF-8, stopping as soon as it passes maxBytes. */
+export async function readBodyCapped(request: Request, maxBytes: number): Promise<{ ok: true; text: string } | Failure> {
+  const body = await readBytesCapped(request, maxBytes);
+  if (!body.ok) return body;
   try {
-    return { ok: true, text: new TextDecoder("utf-8", { fatal: true, ignoreBOM: false }).decode(bytes) };
+    return { ok: true, text: new TextDecoder("utf-8", { fatal: true, ignoreBOM: false }).decode(body.bytes) };
   } catch {
     return fail(400, "invalid_request", "body must be UTF-8");
   }
